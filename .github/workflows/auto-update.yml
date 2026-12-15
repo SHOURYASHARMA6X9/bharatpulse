@@ -1,0 +1,61 @@
+name: Auto-Update BharatPulse Markets
+
+on:
+  schedule:
+    - cron: '0 2,11 * * *' # Runs daily at 7:30 AM & 4:30 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Live Indian Markets & Currency
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, urllib.parse
+          from datetime import datetime, timezone, timedelta
+
+          symbols = {
+            "sensex": "^BSESN",
+            "nifty": "^NSEI",
+            "bankNifty": "^NSEBANK",
+            "usdInr": "INR=X",
+            "gold": "GC=F",
+            "brent": "BZ=F"
+          }
+          markets = {}
+          for key, sym in symbols.items():
+            try:
+              url = f"[invalid URL]"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                meta = json.loads([invalid URL]().decode())["chart"]["result"][0]["meta"]
+              price = float(meta["regularMarketPrice"])
+              prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or price)
+              pct = ((price - prev) / prev * 100) if prev else 0.0
+              markets[key] = {
+                "price": f"{price:,.2f}",
+                "changePct": f"{'+' if pct >= 0 else ''}{pct:.2f}%"
+              }
+            except Exception as e:
+              print(f"Skipped {key}: {e}")
+
+          ist = [invalid URL](timezone(timedelta(hours=5, minutes=30)))
+          payload = {
+            "updatedAt": ist.isoformat(),
+            "updatedLabel": ist.strftime("%d %b"),
+            "markets": markets
+          }
+          with open("data.json", "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+          EOF
+      - name: Save Updated Data
+        run: |
+          git config [invalid URL] "BharatPulse AutoBot"
+          git config [invalid URL] "actions@github.com"
+          git add data.json
+          git diff --staged --quiet || (git commit -m "Auto-update daily markets" && git push)
