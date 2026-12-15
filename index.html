@@ -256,6 +256,10 @@
       pointer-events: none;
       transition: opacity 0.35s ease;
     }
+  
+    /* Hide Google Translate default top bar cleanly */
+    .goog-te-banner-frame, .skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+    body { top: 0 !important; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 overflow-x-hidden">
@@ -327,9 +331,23 @@
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span id="liveRefreshLabel" class="hidden sm:inline">Live Sync</span>
         </button>
-        <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-100 transition text-xs font-semibold">
+        <button id="langToggleBtn" type="button" title="Quick switch English / Hindi" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-100 transition text-xs font-semibold">
           <span id="langToggleLabel">EN / हिंदी</span>
         </button>
+        <select id="siteLangSelect" aria-label="Translate news into Indian languages" title="Translate all news into 11 Indian languages" class="notranslate px-2.5 py-1 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold border border-orange-400/40 focus:outline-none cursor-pointer">
+          <option value="en">🌐 English</option>
+          <option value="hi">🌐 हिन्दी (Hindi)</option>
+          <option value="bn">🌐 বাংলা (Bengali)</option>
+          <option value="mr">🌐 मराठी (Marathi)</option>
+          <option value="te">🌐 తెలుగు (Telugu)</option>
+          <option value="ta">🌐 தமிழ் (Tamil)</option>
+          <option value="gu">🌐 ગુજરાતી (Gujarati)</option>
+          <option value="kn">🌐 ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">🌐 മലയാളം (Malayalam)</option>
+          <option value="pa">🌐 ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="ur">🌐 اردو (Urdu)</option>
+        </select>
+        <div id="google_translate_element" class="hidden"></div>
         <button id="liveLocBtn" type="button" title="Real-time auto location (click to refresh GPS)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-200 transition text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="liveLocLabel">Locating...</span>
@@ -1431,6 +1449,30 @@
       <div class="p-6 space-y-5">
         <h2 id="modalTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight"></h2>
         <div id="modalMeta" class="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2"></div>
+        <div class="notranslate flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+          <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-orange-600"></i>
+            Translate this news:
+          </span>
+          <div class="flex items-center gap-1.5">
+            <select id="modalLangSelect" aria-label="Translate article language" class="text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="ur">اردو (Urdu)</option>
+            </select>
+            <button id="modalTranslateBtn" type="button" class="px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition">
+              Convert
+            </button>
+          </div>
+        </div>
         <p id="modalBody" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
         <div class="rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 p-4 space-y-1.5">
           <div class="text-xs font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400 flex items-center gap-1.5">
@@ -5715,6 +5757,148 @@
       });
     })();
     setInterval(syncAutoDataFeed, 300000);
+
+    // ===================== 11-LANGUAGE LIVE NEWS TRANSLATOR =====================
+    const bpTranslateCache = {};
+    async function translateTextFree(text, targetLang) {
+      if (!text || !targetLang) return text;
+      const cacheKey = targetLang + '::' + text.slice(0, 120) + '::' + text.length;
+      if (bpTranslateCache[cacheKey]) return bpTranslateCache[cacheKey];
+      try {
+        const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+        const resp = await fetch(url);
+        if (!resp.ok) return text;
+        const data = await resp.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const translated = data[0].map(part => part[0] || '').join('');
+          if (translated) {
+            bpTranslateCache[cacheKey] = translated;
+            return translated;
+          }
+        }
+      } catch (e) {}
+      return text;
+    }
+
+    function applyGoogleWidgetLanguage(langCode) {
+      try {
+        document.cookie = `googtrans=/auto/${langCode};path=/`;
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+          combo.value = langCode;
+          combo.dispatchEvent(new Event('change'));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function translateVisibleNewsCards(targetLang) {
+      const cards = document.querySelectorAll('#articlesGrid article, #featuredGrid article');
+      const tasks = [];
+      cards.forEach(card => {
+        const h3 = card.querySelector('h3');
+        const p = card.querySelector('p');
+        if (h3) {
+          if (!h3.dataset.origText) h3.dataset.origText = h3.textContent.trim();
+          tasks.push(translateTextFree(h3.dataset.origText, targetLang).then(t => { h3.textContent = t; }));
+        }
+        if (p) {
+          if (!p.dataset.origText) p.dataset.origText = p.textContent.trim();
+          tasks.push(translateTextFree(p.dataset.origText, targetLang).then(t => { p.textContent = t; }));
+        }
+      });
+      if (tasks.length) await Promise.all(tasks);
+    }
+
+    const LANG_NAMES = {
+      en: 'English', hi: 'हिन्दी (Hindi)', bn: 'বাংলা (Bengali)', mr: 'मराठी (Marathi)',
+      te: 'తెలుగు (Telugu)', ta: 'தமிழ் (Tamil)', gu: 'ગુજરાતી (Gujarati)',
+      kn: 'ಕನ್ನಡ (Kannada)', ml: 'മലയാളം (Malayalam)', pa: 'ਪੰਜਾਬੀ (Punjabi)', ur: 'اردو (Urdu)'
+    };
+
+    async function switchSiteLanguage(langCode) {
+      const sel = document.getElementById('siteLangSelect');
+      if (sel && sel.value !== langCode) sel.value = langCode;
+      const mSel = document.getElementById('modalLangSelect');
+      if (mSel) mSel.value = langCode;
+      try { localStorage.setItem('bp_site_lang', langCode); } catch (e) {}
+
+      // Sync Hindi/English UI + RSS feed when switching between en/hi
+      if ((langCode === 'hi' && state.lang !== 'hi') || (langCode === 'en' && state.lang !== 'en')) {
+        state.lang = langCode === 'hi' ? 'hi' : 'en';
+        updateLanguageUI();
+      }
+
+      showToast(`Translating news to ${LANG_NAMES[langCode] || langCode}...`);
+      const usedWidget = applyGoogleWidgetLanguage(langCode);
+      if (!usedWidget) {
+        await translateVisibleNewsCards(langCode);
+      }
+      showToast(`News converted to ${LANG_NAMES[langCode] || langCode}`);
+    }
+
+    const siteLangSel = document.getElementById('siteLangSelect');
+    if (siteLangSel) {
+      siteLangSel.addEventListener('change', (e) => switchSiteLanguage(e.target.value));
+    }
+
+    const langBtn = document.getElementById('langToggleBtn');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        const nextLang = (document.getElementById('siteLangSelect')?.value === 'hi') ? 'en' : 'hi';
+        setTimeout(() => switchSiteLanguage(nextLang), 60);
+      });
+    }
+
+    const modalTransBtn = document.getElementById('modalTranslateBtn');
+    if (modalTransBtn) {
+      modalTransBtn.addEventListener('click', async () => {
+        const targetLang = document.getElementById('modalLangSelect')?.value || 'hi';
+        const titleEl = document.getElementById('modalTitle');
+        const bodyEl = document.getElementById('modalBody');
+        const noteEl = document.getElementById('modalStudentNote');
+        if (!titleEl || !bodyEl) return;
+        modalTransBtn.textContent = '...';
+        modalTransBtn.disabled = true;
+        try {
+          if (!titleEl.dataset.origText || titleEl.dataset.articleId !== String(state.activeModalArticleId)) {
+            titleEl.dataset.origText = titleEl.textContent;
+            titleEl.dataset.articleId = String(state.activeModalArticleId);
+            bodyEl.dataset.origText = bodyEl.textContent;
+            if (noteEl) noteEl.dataset.origText = noteEl.textContent;
+          }
+          const [tTitle, tBody, tNote] = await Promise.all([
+            translateTextFree(titleEl.dataset.origText, targetLang),
+            translateTextFree(bodyEl.dataset.origText, targetLang),
+            noteEl ? translateTextFree(noteEl.dataset.origText, targetLang) : Promise.resolve('')
+          ]);
+          titleEl.textContent = tTitle;
+          bodyEl.textContent = tBody;
+          if (noteEl && tNote) noteEl.textContent = tNote;
+          showToast(`Article converted to ${LANG_NAMES[targetLang] || targetLang}`);
+        } finally {
+          modalTransBtn.textContent = 'Convert';
+          modalTransBtn.disabled = false;
+        }
+      });
+    }
+
+    window.googleTranslateElementInit = function () {
+      if (window.google && google.translate && google.translate.TranslateElement) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,hi,bn,mr,te,ta,gu,kn,ml,pa,ur',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    };
+    (function loadGoogleTranslateScript() {
+      const s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      s.async = true;
+      document.head.appendChild(s);
+    })();
   </script>
 </body>
 </html>
