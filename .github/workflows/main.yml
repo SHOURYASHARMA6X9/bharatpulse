@@ -1,0 +1,66 @@
+name: Auto-Update BharatPulse Markets
+
+on:
+  schedule:
+    - cron: '0 2,11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Live Indian Markets & Currency
+        run: |
+          python3 - << 'EOF'
+          import json, time, urllib.request, urllib.parse
+          from datetime import datetime, timezone, timedelta
+
+          host = ".".join(["query1", "finance", "yahoo", "com"])
+          symbols = {
+            "sensex": "^BSESN",
+            "nifty": "^NSEI",
+            "bankNifty": "^NSEBANK",
+            "usdInr": "INR=X",
+            "gold": "GC=F",
+            "brent": "BZ=F"
+          }
+          markets = {}
+          for key, sym in symbols.items():
+            try:
+              url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(sym)}?interval=1d&range=2d"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                raw = b"".join(r).decode("utf-8")
+              meta = json.loads(raw)["chart"]["result"][0]["meta"]
+              price = float(meta["regularMarketPrice"])
+              prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or price)
+              pct = ((price - prev) / prev * 100) if prev else 0.0
+              markets[key] = {
+                "price": f"{price:,.2f}",
+                "changePct": f"{'+' if pct >= 0 else ''}{pct:.2f}%"
+              }
+            except Exception as e:
+              print(f"Skipped {key}: {e}")
+
+          ist = datetime.fromtimestamp(time.time(), timezone(timedelta(hours=5, minutes=30)))
+          payload = {
+            "updatedAt": ist.isoformat(),
+            "updatedLabel": ist.strftime("%d %b"),
+            "markets": markets
+          }
+          with open("data.json", "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+          EOF
+      - name: Save Updated Data
+        env:
+          GIT_AUTHOR_NAME: BharatPulse AutoBot
+          GIT_COMMITTER_NAME: BharatPulse AutoBot
+          GIT_AUTHOR_EMAIL: actions@github.com
+          GIT_COMMITTER_EMAIL: actions@github.com
+        run: |
+          git add data.json
+          git diff --staged --quiet || (git commit -m "Auto-update daily markets" && git push)
