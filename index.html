@@ -962,6 +962,32 @@
           </div>
         </div>
       </div>
+
+      <!-- Latest & Upcoming Important News Videos (Auto-Synced Every 5 Min) -->
+      <div id="homeLatestVideosSection" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              Auto-Updating Video Desk · Live, Latest &amp; Upcoming
+            </div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
+              Important News Videos — Latest &amp; Upcoming Bulletins
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="homeSyncVideosBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span id="homeSyncVideosLabel">Sync Videos</span>
+            </button>
+            <button id="homeOpenAllVideosBtn" type="button" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+              All Videos
+            </button>
+          </div>
+        </div>
+        <div id="homeVideosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 2: ALL 28 STATES & 8 UTs ==================== -->
@@ -1248,6 +1274,10 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="syncLiveVideosBtn" type="button" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+            <i data-lucide="tv" class="w-3.5 h-3.5"></i>
+            <span id="syncLiveVideosLabel">Sync Latest &amp; Upcoming Videos</span>
+          </button>
           <button id="syncEduWireBtn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span id="syncEduWireLabel">Sync Live Edu Wire</span>
@@ -1259,24 +1289,47 @@
         <!-- Left: Featured YouTube Video Player + Playlist (Cols 1-7) -->
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
-            <div class="relative w-full aspect-video bg-slate-900">
-              <iframe id="videoPlayerFrame" class="w-full h-full" src="https://www.youtube.com/embed/XvIk3u499Jo" title="BharatPulse News Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
+            <a id="activeVideoThumbLink" href="https://www.youtube.com/watch?v=qD6GkaU2lD0" target="_blank" rel="noopener noreferrer" class="block relative w-full aspect-video bg-slate-900 group overflow-hidden">
+              <img id="activeVideoThumbImg" src="https://i.ytimg.com/vi/qD6GkaU2lD0/hqdefault.jpg" alt="Featured News Video" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-xl transition transform group-hover:scale-110">
+                  <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                </div>
+                <span class="mt-3 px-3 py-1 rounded-full bg-black/75 text-white text-xs font-bold tracking-wide inline-flex items-center gap-1.5">
+                  Tap Video Image to Watch on YouTube ↗
+                </span>
+              </div>
+            </a>
             <div class="p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0 flex-1">
-                <span id="activeVideoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-orange-600 text-white">DD India</span>
-                <h2 id="activeVideoTitle" class="font-bold text-sm sm:text-base mt-1 leading-snug">DD India Live | Today's Top Headlines | Latest Updates</h2>
+                <span id="activeVideoBadge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-red-600 text-white">DD News · LIVE</span>
+                <h2 id="activeVideoTitle" class="font-bold text-sm sm:text-base mt-1 leading-snug">DD News LIVE Stream | Top National Headlines &amp; Breaking Updates (24x7)</h2>
               </div>
-              <a id="activeVideoYtLink" href="https://www.youtube.com/watch?v=XvIk3u499Jo" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white inline-flex items-center gap-1.5 transition">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                Watch on YouTube
-              </a>
+              <div class="flex items-center gap-2 shrink-0">
+                <a id="activeVideoYtBtn" href="https://www.youtube.com/watch?v=qD6GkaU2lD0" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-bold text-white inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  Watch on YouTube
+                </a>
+                <button id="nextVideoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-100 inline-flex items-center gap-1.5 transition">
+                  <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+                  Next
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Video Playlist Grid -->
-          <div class="space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Latest Verified News &amp; Exam Videos</h3>
+          <!-- Video Playlist Grid with Live/Upcoming/Topic Filters -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Latest, Upcoming &amp; Topic-Matched News Videos</h3>
+              <div id="videoFilterBar" class="flex flex-wrap gap-1.5">
+                <button type="button" data-video-filter="all" class="video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-600 text-white transition">All</button>
+                <button type="button" data-video-filter="live" class="video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Live &amp; Upcoming</button>
+                <button type="button" data-video-filter="latest" class="video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Latest News</button>
+                <button type="button" data-video-filter="sports" class="video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Sports &amp; Economy</button>
+                <button type="button" data-video-filter="education" class="video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Education</button>
+              </div>
+            </div>
             <div id="videoPlaylistGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
         </div>
@@ -1626,6 +1679,30 @@
             Why It Matters for Students
           </div>
           <p id="modalStudentNote" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+        </div>
+        <!-- Related Important News Video (Thumbnail Image + Direct Touchable YouTube Link) -->
+        <div id="modalVideoSection" class="rounded-xl bg-slate-950 text-white border border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-400">Important News Video</span>
+              <span id="modalVideoChannel" class="text-[11px] text-slate-400 truncate"></span>
+            </div>
+            <a id="modalMoreVideosLink" href="https://www.youtube.com/results?search_query=India+breaking+news&sp=CAI%253D" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-orange-400 hover:text-orange-300 inline-flex items-center gap-1 shrink-0 transition">
+              More Latest Videos on YouTube ↗
+            </a>
+          </div>
+          <a id="modalVideoLink" href="https://www.youtube.com/watch?v=qD6GkaU2lD0" target="_blank" rel="noopener noreferrer" class="block relative w-full aspect-video bg-slate-900 group overflow-hidden">
+            <img id="modalVideoThumb" src="" alt="News video thumbnail" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-14 h-14 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+              </div>
+              <div id="modalVideoTitle" class="mt-2.5 text-xs sm:text-sm font-bold text-white line-clamp-2 max-w-lg"></div>
+              <span class="mt-1.5 px-3 py-1 rounded-full bg-red-600/90 text-[11px] font-bold text-white">Tap to Watch on YouTube ↗</span>
+            </div>
+          </a>
+          <div id="modalRelatedVideosRow" class="p-2.5 bg-slate-900/95 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-2">
@@ -2534,11 +2611,27 @@
     ];
 
     const VIDEO_PLAYLIST = [
-      { id: 'XvIk3u499Jo', title: "DD India Live | Today's Top Headlines | Latest Updates", channel: 'DD India', tag: 'National', date: 'Dec 2026' },
-      { id: 'q6i1Dp3cfCo', title: 'World & National News Evening Bulletin — Akashvani', channel: 'News On AIR', tag: 'Daily Brief', date: 'Dec 2026' },
-      { id: 'ZeIWp7NQlU8', title: 'UGC NET Dec 2026 Admit Card & New Exam Rules Explained', channel: 'NTA Exam Desk', tag: 'Education', date: 'Dec 2026' },
-      { id: 'NWDDNc8wCLM', title: 'UGC NET December 2026: NTA Dress Code & Exam Guidelines', channel: 'TV9 News', tag: 'Exam Guide', date: 'Dec 2026' }
+      { id: 'qD6GkaU2lD0', title: 'DD News LIVE Stream | Top National Headlines & Breaking Updates (24x7)', channel: 'DD News', tag: 'LIVE 24x7', kind: 'live', keywords: 'india national cabinet parliament government economy defence supreme court', date: 'LIVE NOW' },
+      { id: 'Nq2wYlWFucg', title: 'Aaj Tak LIVE TV: India-US Trade Deal | PM Modi | Trump | National & UP Breaking News', channel: 'Aaj Tak', tag: 'LIVE 24x7', kind: 'live', keywords: 'india us trade deal modi trump parliament up election breaking national hindi', date: 'LIVE NOW' },
+      { id: 'XvIk3u499Jo', title: "DD India Live | Today's Top Headlines | World & National Updates", channel: 'DD India', tag: 'LIVE 24x7', kind: 'live', keywords: 'india world g20 diplomacy global south republic day headlines', date: 'LIVE NOW' },
+      { id: 'bBQ72-ehjg8', title: 'Top Breaking News Bulletin: India-US Trade Deal, Sensex, Nifty, Budget 2027-28 & States', channel: 'DLS News', tag: 'Latest', kind: 'latest', keywords: 'trade deal sensex nifty gdp inflation budget gst bank economy up bihar delhi', date: '15 Dec 2026' },
+      { id: 'ykA0sOuy59A', title: 'India-US Trade Deal & Tariffs Explained | Economy & Current Affairs', channel: 'Attri Explains', tag: 'Economy', kind: 'sports', keywords: 'trade deal tariff us india economy gdp exports inflation market sensex', date: 'Dec 2026' },
+      { id: '74kWuJyGRIg', title: 'IPL 2027 Auction & Cricket Updates | The Palki Sharma Show', channel: 'India Global Review', tag: 'Sports', kind: 'sports', keywords: 'ipl 2027 auction cricket kl rahul odi sri lanka vaibhav hockey sports', date: 'Dec 2026' },
+      { id: 'QR60hDje71g', title: 'Superfast News LIVE: बड़ी खबरें फटाफट | UP, States, Parliament & National', channel: 'Aaj Tak', tag: 'States', kind: 'latest', keywords: 'up uttar pradesh rajasthan bihar bengal ucc coal mine states politics congress bjp', date: 'LIVE' },
+      { id: '40qjFTW0EFA', title: 'Weather Update LIVE: Cold Wave, Fog & Rain Alerts Across North India & Delhi-NCR', channel: 'Aaj Tak', tag: 'Weather', kind: 'latest', keywords: 'weather cold wave fog rain alert delhi uttarakhand punjab haryana northeast imd', date: 'Latest' },
+      { id: 'q6i1Dp3cfCo', title: 'World & National News Evening Bulletin — Akashvani', channel: 'News On AIR', tag: 'Daily Brief', kind: 'latest', keywords: 'daily brief national bulletin akashvani defence security border tunnel', date: 'Dec 2026' },
+      { id: 'ZeIWp7NQlU8', title: 'UGC NET Dec 2026 Admit Card & New Exam Rules Explained', channel: 'NTA Exam Desk', tag: 'Education', kind: 'education', keywords: 'ugc net csir nta neet exam admit card cbse iit student scholarship', date: 'Dec 2026' },
+      { id: 'NWDDNc8wCLM', title: 'UGC NET & NTA Exam Guidelines, Dress Code & Student Advisory', channel: 'TV9 News', tag: 'Education', kind: 'education', keywords: 'nta ugc net exam guidelines cbse ncert board ca ibps student', date: 'Dec 2026' }
     ];
+
+    const LIVE_YT_NEWS_FEEDS = [
+      { channel: 'Aaj Tak', channelId: 'UCt4t-jeY85JegMlZ-E5UWtA', defaultKind: 'latest', tag: 'Hindi Live' },
+      { channel: 'DD News', channelId: 'UCKwucPzHZ7zCUIf7If-Wo1g', defaultKind: 'latest', tag: 'National' },
+      { channel: 'NDTV', channelId: 'UCZFMm1mMw0F81Z37aaEzTUA', defaultKind: 'latest', tag: 'Breaking' },
+      { channel: 'Sports Tak', channelId: 'UCVXCo0W9pk2dDkEBNLhTt7A', defaultKind: 'sports', tag: 'Sports' },
+      { channel: 'CNBC-TV18', channelId: 'UCmRbHAgG2k2vDUvb3xsEunQ', defaultKind: 'sports', tag: 'Markets' }
+    ];
+    let activeVideoFilter = 'all';
 
     const EDU_WIRE_ITEMS = [
       { id: 'ew-1', tag: 'SUPREME COURT · NTA', title: 'NEET Paper Leak Case: Supreme Court Tells NTA Exam Reforms Must Not Remain on Paper', source: 'India Today / SC Bench', time: '15 Dec 2026', url: 'https://bestcolleges.indiatoday.in/latest-news/school-assembly-news-headlines-today-december-15-top-national-sports-and-world-news-curated-for-you-13052' },
@@ -3761,32 +3854,174 @@
       const vid = VIDEO_PLAYLIST.find(v => v.id === videoId);
       if (!vid) return;
       state.activeVideoId = vid.id;
-      document.getElementById('videoPlayerFrame').src = 'https://www.youtube.com/embed/' + vid.id;
-      document.getElementById('activeVideoBadge').textContent = vid.channel;
-      document.getElementById('activeVideoTitle').textContent = vid.title;
-      document.getElementById('activeVideoYtLink').href = 'https://www.youtube.com/watch?v=' + vid.id;
+      const ytUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id);
+      const thumbLink = document.getElementById('activeVideoThumbLink');
+      const thumbImg = document.getElementById('activeVideoThumbImg');
+      const ytBtn = document.getElementById('activeVideoYtBtn');
+      if (thumbLink) thumbLink.href = ytUrl;
+      if (thumbImg) { thumbImg.src = 'https://i.ytimg.com/vi/' + vid.id + '/hqdefault.jpg'; thumbImg.alt = vid.title; }
+      if (ytBtn) ytBtn.href = ytUrl;
+      const badge = document.getElementById('activeVideoBadge');
+      if (badge) badge.textContent = vid.channel + ' · ' + (vid.tag || 'YouTube');
+      const ttl = document.getElementById('activeVideoTitle');
+      if (ttl) ttl.textContent = vid.title;
       renderPoliticsView();
       renderSportsView();
       renderVideosView();
     
-      if (typeof fetchLiveStateNews === 'function') fetchLiveStateNews(activeState.name);
+      if (typeof fetchLiveStateNews === 'function' && state && state.selectedStateName) fetchLiveStateNews(state.selectedStateName);
       if (typeof hydrateMissingArticlePhotos === 'function') hydrateMissingArticlePhotos();
+    }
+
+    function findBestVideoForArticle(article) {
+      if (!article || !VIDEO_PLAYLIST.length) return VIDEO_PLAYLIST[0] || null;
+      const hay = ((article.title || '') + ' ' + (article.category || '') + ' ' + (article.state || '') + ' ' + (article.summary || '')).toLowerCase();
+      const words = hay.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 3);
+      let best = VIDEO_PLAYLIST[0];
+      let bestScore = -1;
+      for (const v of VIDEO_PLAYLIST) {
+        const vText = ((v.title || '') + ' ' + (v.keywords || '') + ' ' + (v.tag || '') + ' ' + (v.channel || '')).toLowerCase();
+        let sc = 0;
+        for (const w of words) {
+          if (vText.includes(w)) sc += (w.length >= 5 ? 3 : 1);
+        }
+        const cat = (article.category || '').toLowerCase();
+        if (cat.includes('sport') && (v.kind === 'sports' || vText.includes('ipl') || vText.includes('cricket'))) sc += 6;
+        if ((cat.includes('edu') || cat.includes('exam') || cat.includes('student')) && v.kind === 'education') sc += 7;
+        if ((cat.includes('econ') || cat.includes('market') || cat.includes('business')) && (vText.includes('sensex') || vText.includes('trade') || vText.includes('market'))) sc += 6;
+        if (sc > bestScore) { bestScore = sc; best = v; }
+      }
+      return best;
+    }
+
+    function renderHomeVideosShelf() {
+      const box = document.getElementById('homeVideosGrid');
+      if (!box) return;
+      const top8 = VIDEO_PLAYLIST.slice(0, 8);
+      box.innerHTML = top8.map(v => {
+        const isLive = v.kind === 'live' || /live|upcoming/i.test(v.tag || '') || /live|upcoming/i.test(v.title || '');
+        const badgeCls = isLive ? 'bg-red-600 text-white' : 'bg-orange-600 text-white';
+        const ytUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
+        return `
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="group text-left rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-red-500 transition flex flex-col">
+            <div class="relative aspect-video w-full bg-slate-900 overflow-hidden">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${(v.title || '').replace(/"/g, '&quot;')}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider ${badgeCls}">${v.tag || 'VIDEO'}</span>
+              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                <span class="w-10 h-10 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-md">▶</span>
+              </div>
+            </div>
+            <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+              <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 leading-snug line-clamp-2">${v.title}</div>
+              <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1">
+                <span class="font-semibold truncate">${v.channel}</span>
+                <span class="shrink-0 font-bold text-red-600 dark:text-red-400">YouTube ↗</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function extractYouTubeVideoId(linkOrGuid) {
+      const txt = String(linkOrGuid || '');
+      const m1 = txt.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+      if (m1) return m1[1];
+      const m2 = txt.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+      if (m2) return m2[1];
+      const m3 = txt.match(/yt:video:([A-Za-z0-9_-]{11})/);
+      if (m3) return m3[1];
+      const m4 = txt.match(/\/shorts\/([A-Za-z0-9_-]{11})/);
+      if (m4) return m4[1];
+      return '';
+    }
+
+    async function syncLiveNewsVideos(manual) {
+      const lbl1 = document.getElementById('syncLiveVideosLabel');
+      const lbl2 = document.getElementById('homeSyncVideosLabel');
+      if (manual) {
+        if (lbl1) lbl1.textContent = 'Syncing...';
+        if (lbl2) lbl2.textContent = 'Syncing...';
+      }
+      let added = 0;
+      const freshItems = [];
+      await Promise.all(LIVE_YT_NEWS_FEEDS.map(async (feed) => {
+        try {
+          const ytRss = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + encodeURIComponent(feed.channelId);
+          const resp = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(ytRss));
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (!data || !Array.isArray(data.items)) return;
+          data.items.slice(0, 4).forEach(it => {
+            const vid = extractYouTubeVideoId(it.link || it.guid);
+            if (!vid || !it.title) return;
+            const title = String(it.title).trim();
+            const isLiveOrUpcoming = /live|upcoming|premiere|breaking/i.test(title);
+            const pubMs = it.pubDate ? Date.parse(it.pubDate) : Date.now();
+            freshItems.push({
+              id: vid,
+              title,
+              channel: feed.channel,
+              tag: isLiveOrUpcoming ? 'LIVE / UPCOMING' : feed.tag,
+              kind: isLiveOrUpcoming ? 'live' : feed.defaultKind,
+              keywords: title.toLowerCase() + ' ' + feed.channel.toLowerCase() + ' ' + feed.tag.toLowerCase(),
+              date: (!isNaN(pubMs) && typeof formatIssuedIST === 'function') ? formatIssuedIST(pubMs) : 'LATEST',
+              pubMs: isNaN(pubMs) ? Date.now() : pubMs
+            });
+          });
+        } catch (e) {}
+      }));
+      freshItems.sort((a, b) => (b.pubMs || 0) - (a.pubMs || 0));
+      for (const item of freshItems.reverse()) {
+        const idx = VIDEO_PLAYLIST.findIndex(v => v.id === item.id);
+        if (idx === -1) {
+          VIDEO_PLAYLIST.unshift(item);
+          added++;
+        } else {
+          VIDEO_PLAYLIST[idx].date = item.date;
+          VIDEO_PLAYLIST[idx].title = item.title;
+        }
+      }
+      if (VIDEO_PLAYLIST.length > 32) VIDEO_PLAYLIST.length = 32;
+      renderVideosView();
+      renderHomeVideosShelf();
+      if (lbl1) lbl1.textContent = added > 0 ? `Synced ${added} New Videos ✓` : 'Latest Videos Live ✓';
+      if (lbl2) lbl2.textContent = 'Videos Live ✓';
+      if (manual) {
+        showToast(added > 0 ? `Loaded ${added} latest & upcoming news videos!` : 'News video feed is up to date');
+      }
     }
 
     function renderVideosView() {
       const grid = document.getElementById('videoPlaylistGrid');
       if (grid) {
-        grid.innerHTML = VIDEO_PLAYLIST.map(v => {
-          const active = v.id === state.activeVideoId;
+        const filtered = VIDEO_PLAYLIST.filter(v => {
+          if (activeVideoFilter === 'all') return true;
+          if (activeVideoFilter === 'live') return v.kind === 'live' || /live|upcoming/i.test(v.tag || '');
+          if (activeVideoFilter === 'latest') return v.kind === 'latest' || v.kind === 'live';
+          if (activeVideoFilter === 'sports') return v.kind === 'sports';
+          if (activeVideoFilter === 'education') return v.kind === 'education';
+          return true;
+        });
+        grid.innerHTML = (filtered.length ? filtered : VIDEO_PLAYLIST).map(v => {
+          const isLive = v.kind === 'live' || /live|upcoming/i.test(v.tag || '');
+          const ytUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id);
           return `
-            <button type="button" data-play-video="${v.id}" class="text-left p-3.5 rounded-xl border transition space-y-1.5 ${active ? 'bg-orange-50 dark:bg-orange-950/50 border-orange-400 dark:border-orange-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-orange-300'}">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-orange-600 dark:text-orange-400">${v.tag}</span>
-                <span class="text-[11px] text-slate-500">${v.channel}</span>
+            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="group text-left rounded-xl border overflow-hidden transition flex flex-col bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-red-500">
+              <div class="relative aspect-video w-full bg-slate-900 overflow-hidden">
+                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${(v.title || '').replace(/"/g, '&quot;')}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <span class="absolute top-2 left-2 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${isLive ? 'bg-red-600 text-white' : 'bg-slate-900/85 text-orange-300'}">${v.tag || 'NEWS'}</span>
+                <span class="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/75 text-white">${v.date || 'LIVE'}</span>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg">▶</span>
+                </div>
               </div>
-              <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug line-clamp-2">${v.title}</div>
-              <div class="text-[11px] font-semibold ${active ? 'text-orange-600 dark:text-orange-400' : 'text-slate-500'}">${active ? '● Now Playing' : '▶ Tap to play'}</div>
-            </button>
+              <div class="p-3 space-y-1">
+                <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${v.channel}</div>
+                <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 leading-snug line-clamp-2">${v.title}</div>
+                <div class="text-[11px] font-bold text-red-600 dark:text-red-400">▶ Watch on YouTube ↗</div>
+              </div>
+            </a>
           `;
         }).join('');
       }
@@ -4053,6 +4288,40 @@
         };
       } else {
         stateBtn.classList.add('hidden');
+      }
+
+      // Populate related Important News Video thumbnail + direct touchable YouTube link (zero embed errors)
+      const matchedVid = findBestVideoForArticle(article);
+      const mVidSec = document.getElementById('modalVideoSection');
+      const mVidLink = document.getElementById('modalVideoLink');
+      const mVidThumb = document.getElementById('modalVideoThumb');
+      const mVidTitle = document.getElementById('modalVideoTitle');
+      const mVidCh = document.getElementById('modalVideoChannel');
+      const mMoreLink = document.getElementById('modalMoreVideosLink');
+      const mRelRow = document.getElementById('modalRelatedVideosRow');
+
+      if (mMoreLink) {
+        const q = encodeURIComponent((article.title || 'India breaking news').slice(0, 90) + ' news');
+        mMoreLink.href = 'https://www.youtube.com/results?search_query=' + q + '&sp=CAI%253D';
+      }
+      if (mVidSec && matchedVid) {
+        mVidSec.classList.remove('hidden');
+        if (mVidLink) mVidLink.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(matchedVid.id);
+        if (mVidThumb) mVidThumb.src = 'https://i.ytimg.com/vi/' + matchedVid.id + '/hqdefault.jpg';
+        if (mVidTitle) mVidTitle.textContent = matchedVid.title;
+        if (mVidCh) mVidCh.textContent = '· ' + matchedVid.channel;
+        if (mRelRow) {
+          const extras = VIDEO_PLAYLIST.filter(v => v.id !== matchedVid.id).slice(0, 3);
+          mRelRow.innerHTML = extras.map(v => `
+            <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer" class="text-left p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 transition flex items-center gap-2">
+              <img src="https://i.ytimg.com/vi/${v.id}/default.jpg" alt="" referrerpolicy="no-referrer" class="w-12 h-9 rounded object-cover shrink-0" />
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-red-400 truncate">${v.channel} ↗</div>
+                <div class="text-[11px] font-semibold text-slate-100 line-clamp-1">${v.title}</div>
+              </div>
+            </a>
+          `).join('');
+        }
       }
 
       document.getElementById('articleModal').classList.remove('hidden');
@@ -6559,6 +6828,41 @@
 
     syncLiveSportsNews();
     setInterval(syncLiveSportsNews, 300000);
+
+    // ===================== AUTO-SYNC IMPORTANT, LATEST & UPCOMING NEWS VIDEOS =====================
+    renderHomeVideosShelf();
+    syncLiveNewsVideos(false);
+    setInterval(() => syncLiveNewsVideos(false), 300000);
+    if (VIDEO_PLAYLIST.length) {
+      selectVideo(VIDEO_PLAYLIST[0].id);
+    }
+    const nextVidBtn = document.getElementById('nextVideoBtn');
+    if (nextVidBtn) nextVidBtn.addEventListener('click', () => {
+      if (!VIDEO_PLAYLIST.length) return;
+      const curIdx = VIDEO_PLAYLIST.findIndex(v => v.id === state.activeVideoId);
+      const next = VIDEO_PLAYLIST[(curIdx + 1) % VIDEO_PLAYLIST.length];
+      if (next) selectVideo(next.id);
+    });
+    const syncVidBtn = document.getElementById('syncLiveVideosBtn');
+    if (syncVidBtn) syncVidBtn.addEventListener('click', () => syncLiveNewsVideos(true));
+    const homeSyncVidBtn = document.getElementById('homeSyncVideosBtn');
+    if (homeSyncVidBtn) homeSyncVidBtn.addEventListener('click', () => syncLiveNewsVideos(true));
+    const homeAllVidBtn = document.getElementById('homeOpenAllVideosBtn');
+    if (homeAllVidBtn) homeAllVidBtn.addEventListener('click', () => {
+      switchView('videos');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.querySelectorAll('.video-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeVideoFilter = btn.getAttribute('data-video-filter') || 'all';
+        document.querySelectorAll('.video-filter-btn').forEach(b => {
+          const isAct = b === btn;
+          b.className = 'video-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ' +
+            (isAct ? 'bg-orange-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200');
+        });
+        renderVideosView();
+      });
+    });
 
     // ===================== LIVE INDIA POPULATION CLOCK (UN 2026 BASELINE) =====================
     (function initIndiaPopulationClock() {
