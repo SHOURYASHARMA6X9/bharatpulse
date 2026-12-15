@@ -380,6 +380,12 @@
         </span>
         <span class="text-slate-400 hidden sm:inline">|</span>
         <span id="liveClockLabel" class="text-slate-300 font-mono text-[11px] sm:text-xs">Tuesday, 15 December 2026 &middot; IST</span>
+        <span class="text-slate-600 hidden md:inline">|</span>
+        <span id="siteUptimeTopPill" title="Non-stop live duration since BharatPulse was started on 15 Dec 2026, 6:48 PM IST" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[11px] font-semibold text-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="hidden sm:inline">Running:</span>
+          <span id="siteUptimeTopText" class="font-mono font-bold text-white tabular-nums">0d 00h 00m 00s</span>
+        </span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button id="audioBriefBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-600 hover:bg-orange-500 text-white transition text-xs font-semibold">
@@ -429,6 +435,10 @@
           <i id="mobileLoginIcon" data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span id="mobileLoginLabel">Mobile Login</span>
         </button>
+        <a id="topGithubLinkBtn" href="https://github.com/SHOURYASHARMA6X9/bharatpulse" target="_blank" rel="noopener noreferrer" title="View BharatPulse on GitHub — Star or Contribute" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 hover:border-orange-400 transition text-xs font-semibold">
+          <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
         <button id="shareLiveSiteBtn" type="button" title="Share live BharatPulse website" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-orange-300 transition text-xs font-semibold">
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Share Site</span>
@@ -1792,12 +1802,40 @@
       <!-- Official Ownership Bookmark -->
       <div id="ownersBookmark" class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-800">
         <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-orange-50/90 via-white/95 to-emerald-50/90 dark:from-slate-900/90 dark:via-slate-900/85 dark:to-slate-900/90 border border-orange-200/70 dark:border-slate-700/80 p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-3">
+          <!-- Non-Stopping Live Website Age / Running Duration Banner -->
+          <div class="mb-4 p-3.5 rounded-xl bg-slate-950 text-white border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>BharatPulse Live Journey &middot; Non-Stop Timer</span>
+              </div>
+              <p class="text-xs text-slate-300">Time crossed since <strong class="text-white">Shourya Sharma</strong> started building BharatPulse (<span class="text-orange-300 font-semibold">15 Dec 2026, 6:48 PM IST</span>)</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2 shrink-0 text-center">
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div id="siteUptimeDays" class="font-mono text-base sm:text-lg font-extrabold text-orange-400 tabular-nums">00</div>
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Days</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div id="siteUptimeHours" class="font-mono text-base sm:text-lg font-extrabold text-white tabular-nums">00</div>
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Hours</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div id="siteUptimeMins" class="font-mono text-base sm:text-lg font-extrabold text-white tabular-nums">00</div>
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Mins</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                <div id="siteUptimeSecs" class="font-mono text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums">00</div>
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Secs</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400">
               <i data-lucide="bookmark" class="w-4 h-4 fill-orange-500/20"></i>
               <span>BharatPulse Official Credits</span>
             </div>
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Tap a profile to connect on Instagram</span>
+            <button type="button" onclick="switchView('owners')" class="px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 text-[10px] font-bold hover:bg-orange-200 dark:hover:bg-orange-900 transition">View 3D Owners (25% &times; 4) &amp; Bios &rarr;</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <!-- Owner: Shourya Sharma -->
@@ -3381,15 +3419,52 @@
         return `<button type="button" data-cat="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? 'bg-slate-900 text-white dark:bg-orange-600' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-orange-400'}">${cat}</button>`;
       }).join('');
 
-      // Filter Articles
+      // Strict IST Date-Wise Sorting & Grouping Helpers (Newest First, Never Mixed)
+      function getArticleSortMs(art) {
+        if (art && Number.isFinite(art.publishedMs)) return art.publishedMs;
+        const dStr = String((art && art.date) || '').trim();
+        if (dStr) {
+          const parsed = Date.parse(dStr + ' 12:00:00 GMT+0530');
+          if (Number.isFinite(parsed)) return parsed;
+          const fallback = Date.parse(dStr);
+          if (Number.isFinite(fallback)) return fallback;
+        }
+        return 0;
+      }
+      function getISTDateKey(ms) {
+        const safeMs = Number.isFinite(ms) && ms > 0 ? ms : Date.now();
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Kolkata',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date(safeMs));
+      }
+      function formatISTDateGroupLabel(dateKey) {
+        const todayKey = getISTDateKey(Date.now());
+        const yesterdayKey = getISTDateKey(Date.now() - 86400000);
+        const dt = new Date(dateKey + 'T12:00:00+05:30');
+        const pretty = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        }).format(dt);
+        if (dateKey === todayKey) return { title: `Today · ${pretty}`, isToday: true };
+        if (dateKey === yesterdayKey) return { title: `Yesterday · ${pretty}`, isToday: false };
+        return { title: pretty, isToday: false };
+      }
+
+      // Filter & Strictly Sort Articles Newest First
       const q = state.searchQuery.trim().toLowerCase();
       const filtered = NEWS_ARTICLES.filter(a => {
         const matchCat = state.category === 'All' || a.category === state.category;
         const matchQ = !q || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.state.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
         return matchCat && matchQ;
-      });
+      }).sort((a, b) => getArticleSortMs(b) - getArticleSortMs(a));
 
-      document.getElementById('newsCountLabel').textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? 'story' : 'stories'}`;
+      document.getElementById('newsCountLabel').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'story' : 'stories'} · Sorted date-wise (newest first)`;
       const polBanner = document.getElementById('politicsQuickBanner');
       if (polBanner) polBanner.classList.toggle('hidden', state.category !== 'Politics');
       const sptBanner = document.getElementById('sportsQuickBanner');
@@ -3404,7 +3479,28 @@
           </div>
         `;
       } else {
-        grid.innerHTML = filtered.map(renderArticleCard).join('');
+        // Group strictly by IST date key so different dates never mix
+        const groups = {};
+        filtered.forEach(art => {
+          const key = getISTDateKey(getArticleSortMs(art));
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(art);
+        });
+        const sortedDateKeys = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+        grid.innerHTML = sortedDateKeys.map(dateKey => {
+          const arts = groups[dateKey];
+          const meta = formatISTDateGroupLabel(dateKey);
+          const headerHtml = `
+            <div class="col-span-full flex items-center justify-between gap-3 pt-2 pb-1 border-b border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${meta.isToday ? 'bg-emerald-500 animate-pulse' : 'bg-orange-500'}"></span>
+                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100">${meta.title}</h3>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${arts.length} ${arts.length === 1 ? 'Story' : 'Stories'}</span>
+            </div>
+          `;
+          return headerHtml + arts.map(renderArticleCard).join('');
+        }).join('');
       }
 
       // Quick State Chips
@@ -4495,6 +4591,7 @@
         });
 
         if (freshItems.length > 0) {
+          freshItems.sort((a, b) => parseRssTimestamp(b.item && b.item.pubDate) - parseRssTimestamp(a.item && a.item.pubDate));
           for (let idx = NEWS_ARTICLES.length - 1; idx >= 0; idx--) {
             if (String(NEWS_ARTICLES[idx].id).startsWith('live-rss-')) NEWS_ARTICLES.splice(idx, 1);
           }
@@ -7155,13 +7252,16 @@
           if (resp.ok) {
             const data = await resp.json();
             if (data && Array.isArray(data.items) && data.items.length > 0) {
-              items = data.items.slice(0, 4).map(it => ({
-                title: (it.title || '').trim(),
-                link: it.link || '#',
-                pubMs: parseRssTimestamp(it.pubDate),
-                source: it.author || 'Live State Wire',
-                image: extractRssImage(it)
-              }));
+              items = data.items
+                .map(it => ({
+                  title: (it.title || '').trim(),
+                  link: it.link || '#',
+                  pubMs: parseRssTimestamp(it.pubDate),
+                  source: it.author || 'Live State Wire',
+                  image: extractRssImage(it)
+                }))
+                .sort((a, b) => b.pubMs - a.pubMs)
+                .slice(0, 4);
               liveStateCache[stateName] = { ts: now, items };
             }
           }
@@ -8447,6 +8547,35 @@
         if (state.view === 'owners' && o3dRenderer) initOwners3DStage();
       });
       renderOwnersView();
+    })();
+
+  
+    // ===================== NON-STOPPING BHARATPULSE LIVE DURATION TIMER =====================
+    (function initSiteUptimeTimer() {
+      // Exact creation timestamp: 15 Dec 2026, 06:48:47 PM IST (2026-12-15T13:18:47Z)
+      const CREATED_AT_MS = Date.parse('2026-12-15T13:18:47Z');
+      const pad2 = n => String(n).padStart(2, '0');
+      function updateSiteUptime() {
+        const diffSec = Math.max(0, Math.floor((Date.now() - CREATED_AT_MS) / 1000));
+        const days = Math.floor(diffSec / 86400);
+        const hours = Math.floor((diffSec % 86400) / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+
+        const topEl = document.getElementById('siteUptimeTopText');
+        if (topEl) topEl.textContent = `${days}d ${pad2(hours)}h ${pad2(mins)}m ${pad2(secs)}s`;
+
+        const dEl = document.getElementById('siteUptimeDays');
+        const hEl = document.getElementById('siteUptimeHours');
+        const mEl = document.getElementById('siteUptimeMins');
+        const sEl = document.getElementById('siteUptimeSecs');
+        if (dEl) dEl.textContent = pad2(days);
+        if (hEl) hEl.textContent = pad2(hours);
+        if (mEl) mEl.textContent = pad2(mins);
+        if (sEl) sEl.textContent = pad2(secs);
+      }
+      updateSiteUptime();
+      setInterval(updateSiteUptime, 1000);
     })();
 
   </script>
