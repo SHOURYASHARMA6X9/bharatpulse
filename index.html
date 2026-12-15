@@ -5585,11 +5585,14 @@
             renderHeroSlide();
           }
         }, 9000);
+        if (liveScoreIntervalId) clearInterval(liveScoreIntervalId);
+        liveScoreIntervalId = setInterval(() => {
+          if (state.autoPilot && typeof syncLiveScores === 'function') syncLiveScores(false);
+        }, 60000);
         autoSyncIntervalId = setInterval(() => {
           syncLiveHeadlines();
-    syncLiveScores(false);
-    if (liveScoreIntervalId) clearInterval(liveScoreIntervalId);
-    liveScoreIntervalId = setInterval(() => { if (state.autoPilot) syncLiveScores(false); }, 60000);
+          if (typeof syncLiveScores === 'function') syncLiveScores(false);
+          if (typeof syncEduWire === 'function') syncEduWire();
         }, 300000);
       } else {
         if (btn) btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-xs font-semibold';
@@ -7473,6 +7476,8 @@
 
     syncLiveHeadlines();
     syncAutoDataFeed();
+    if (typeof syncLiveScores === 'function') syncLiveScores(false);
+    if (typeof syncEduWire === 'function') syncEduWire();
     detectRealTimeLocation(false);
 
     // Real-Time Active Viewers Counter (accurate local multi-tab presence; ready to wire to global Firebase/Pelicount)
