@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-16T00:04:58.655360+05:30",
+  "updatedLabel": "16 Dec",
+  "markets": {
+    "sensex": {
+      "price": "84,489.31",
+      "changePct": "-0.13%"
+    },
+    "nifty": {
+      "price": "25,900.60",
+      "changePct": "-0.12%"
+    },
+    "bankNifty": {
+      "price": "64,081.75",
+      "changePct": "-0.48%"
+    },
+    "usdInr": {
+      "price": "91.98",
+      "changePct": "-0.43%"
+    },
+    "gold": {
+      "price": "3,742.80",
+      "changePct": "+1.44%"
+    },
+    "brent": {
+      "price": "81.80",
+      "changePct": "-3.51%"
+    }
+  }
+}
