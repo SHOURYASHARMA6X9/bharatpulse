@@ -260,9 +260,70 @@
     /* Hide Google Translate default top bar cleanly */
     .goog-te-banner-frame, .skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
     body { top: 0 !important; }
+  
+    /* Dynamic Live Weather Atmosphere Themes (Subtle & Readable) */
+    #weatherFxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.6s ease;
+    }
+    #weatherAtmoTint {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: background 1.2s ease, opacity 0.8s ease;
+      opacity: 0;
+    }
+    body.wx-cold #weatherAtmoTint {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(125, 211, 252, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 100%, rgba(186, 230, 253, 0.18), transparent 55%),
+        linear-gradient(180deg, rgba(224, 242, 254, 0.14), transparent 40%);
+    }
+    body.wx-fog #weatherAtmoTint {
+      opacity: 1;
+      background:
+        linear-gradient(180deg, rgba(203, 213, 225, 0.28) 0%, rgba(226, 232, 240, 0.10) 45%, rgba(203, 213, 225, 0.22) 100%);
+    }
+    body.wx-rain #weatherAtmoTint {
+      opacity: 1;
+      background:
+        linear-gradient(180deg, rgba(14, 116, 144, 0.16) 0%, rgba(30, 58, 138, 0.08) 55%, rgba(15, 23, 42, 0.12) 100%);
+    }
+    body.wx-storm #weatherAtmoTint {
+      opacity: 1;
+      background:
+        linear-gradient(180deg, rgba(30, 27, 75, 0.26) 0%, rgba(51, 65, 85, 0.12) 60%, rgba(15, 23, 42, 0.20) 100%);
+    }
+    body.wx-hot #weatherAtmoTint {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 88% 4%, rgba(251, 146, 60, 0.24), transparent 48%),
+        radial-gradient(circle at 10% 90%, rgba(253, 224, 71, 0.12), transparent 50%);
+    }
+    body.wx-pleasant #weatherAtmoTint {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.14), transparent 50%),
+        radial-gradient(circle at 15% 100%, rgba(16, 185, 129, 0.08), transparent 50%);
+    }
+    body.wx-fx-off #weatherFxCanvas,
+    body.wx-fx-off #weatherAtmoTint {
+      opacity: 0 !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 overflow-x-hidden">
+  <!-- Dynamic Live Weather Atmosphere Layers (Non-blocking) -->
+  <div id="weatherAtmoTint" aria-hidden="true"></div>
+  <canvas id="weatherFxCanvas" aria-hidden="true"></canvas>
+
   <!-- 1.5s Opening Splash Overlay: BharatPulse — Founded by Shourya Sharma -->
   <div id="bpSplashOverlay" class="fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-6 select-none cursor-pointer" role="status" aria-label="Welcome to BharatPulse, Founded by Shourya Sharma">
     <div class="bp-splash-card relative max-w-md w-full rounded-3xl bg-slate-900/90 border border-slate-800/90 shadow-2xl overflow-hidden text-center px-8 py-9">
@@ -649,6 +710,10 @@
                 <div class="text-[10px] text-slate-500 dark:text-slate-400">Synced</div>
                 <div id="weatherSyncedAt" class="font-bold text-emerald-700 dark:text-emerald-400">--:--</div>
               </div>
+            </div>
+            <div class="pt-2 border-t border-sky-100/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[10px]">
+              <span id="weatherAtmoLabel" class="font-bold text-sky-700 dark:text-sky-300 truncate">✨ Live Weather Theme: Syncing...</span>
+              <button id="toggleWeatherFxBtn" type="button" class="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-slate-800 text-sky-800 dark:text-sky-300 font-bold hover:bg-sky-200 dark:hover:bg-slate-700 transition shrink-0">FX: ON</button>
             </div>
           </div>
 
@@ -4792,6 +4857,7 @@
         if (document.getElementById('weatherHumidity')) document.getElementById('weatherHumidity').textContent = `${hum}%`;
         if (document.getElementById('weatherWind')) document.getElementById('weatherWind').textContent = `${wind} km/h`;
         if (document.getElementById('weatherSyncedAt')) document.getElementById('weatherSyncedAt').textContent = nowStr;
+        if (typeof applyLiveWeatherAtmosphere === 'function') applyLiveWeatherAtmosphere(temp, cur.weather_code ?? 0, city.name);
         if (manual) showToast(`Live weather updated for ${city.name}`);
       } catch (e) {
         if (condEl) condEl.textContent = 'Check Network';
@@ -5901,6 +5967,203 @@
       s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
       s.async = true;
       document.head.appendChild(s);
+    })();
+
+    // ===================== REALISTIC ALL-SEASON WEATHER ATMOSPHERE ENGINE =====================
+    (function initWeatherAtmosphereEngine() {
+      const canvas = document.getElementById('weatherFxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = window.innerWidth, H = window.innerHeight;
+      let mode = 'pleasant'; // cold | fog | rain | storm | hot | pleasant
+      let fxEnabled = (localStorage.getItem('bp_wx_fx') !== 'off');
+      let particles = [];
+      let flashAlpha = 0;
+      let lastFlash = Date.now();
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function buildParticles(m) {
+        particles = [];
+        if (reduceMotion) return;
+        const count = m === 'rain' ? 65 : m === 'storm' ? 85 : m === 'cold' ? 42 : m === 'fog' ? 14 : m === 'hot' ? 24 : 18;
+        for (let i = 0; i < count; i++) {
+          if (m === 'cold') {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 1.4 + Math.random() * 2.8,
+              vx: -0.35 + Math.random() * 0.7,
+              vy: 0.45 + Math.random() * 0.95,
+              a: 0.25 + Math.random() * 0.45,
+              wobble: Math.random() * Math.PI * 2
+            });
+          } else if (m === 'rain' || m === 'storm') {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H,
+              len: 12 + Math.random() * 14,
+              vx: m === 'storm' ? -2.4 : -1.2,
+              vy: (m === 'storm' ? 11 : 8) + Math.random() * 4,
+              a: 0.16 + Math.random() * 0.22
+            });
+          } else if (m === 'fog') {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 90 + Math.random() * 140,
+              vx: 0.22 + Math.random() * 0.35,
+              vy: -0.05 + Math.random() * 0.1,
+              a: 0.05 + Math.random() * 0.06
+            });
+          } else if (m === 'hot') {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * H,
+              r: 1.5 + Math.random() * 3,
+              vx: -0.15 + Math.random() * 0.3,
+              vy: -0.25 - Math.random() * 0.35,
+              a: 0.14 + Math.random() * 0.22
+            });
+          } else {
+            particles.push({
+              x: Math.random() * W, y: Math.random() * (H * 0.55),
+              r: 45 + Math.random() * 75,
+              vx: 0.18 + Math.random() * 0.25,
+              vy: 0,
+              a: 0.04 + Math.random() * 0.04
+            });
+          }
+        }
+      }
+
+      function updateFxButtonUI() {
+        document.body.classList.toggle('wx-fx-off', !fxEnabled);
+        const btn = document.getElementById('toggleWeatherFxBtn');
+        if (btn) btn.textContent = fxEnabled ? 'FX: ON' : 'FX: OFF';
+      }
+
+      const toggleBtn = document.getElementById('toggleWeatherFxBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          fxEnabled = !fxEnabled;
+          try { localStorage.setItem('bp_wx_fx', fxEnabled ? 'on' : 'off'); } catch (e) {}
+          updateFxButtonUI();
+          showToast(fxEnabled ? 'Realistic weather effects enabled' : 'Weather effects paused');
+        });
+      }
+      updateFxButtonUI();
+
+      window.applyLiveWeatherAtmosphere = function (tempC, wmoCode, cityName) {
+        let nextMode = 'pleasant';
+        let badge = '⛅ Pleasant Sky';
+        if (wmoCode >= 95) {
+          nextMode = 'storm'; badge = '⛈️ Thunderstorm Mode';
+        } else if ((wmoCode >= 51 && wmoCode <= 67) || (wmoCode >= 80 && wmoCode <= 82)) {
+          nextMode = 'rain'; badge = '🌧️ Monsoon Rain Mode';
+        } else if (wmoCode >= 71 && wmoCode <= 77) {
+          nextMode = 'cold'; badge = '❄️ Snow & Winter Mode';
+        } else if (wmoCode === 45 || wmoCode === 48) {
+          nextMode = tempC <= 15 ? 'cold' : 'fog';
+          badge = tempC <= 15 ? '❄️ Cold Foggy Winter' : '🌫️ Misty Fog Mode';
+        } else if (tempC <= 15) {
+          nextMode = 'cold'; badge = '❄️ Cold Winter Mode';
+        } else if (tempC >= 32) {
+          nextMode = 'hot'; badge = '☀️ Warm Summer Sun';
+        } else if (wmoCode <= 1 && tempC >= 24) {
+          nextMode = 'hot'; badge = '☀️ Bright Sunny Sky';
+        }
+
+        document.body.classList.remove('wx-cold', 'wx-fog', 'wx-rain', 'wx-storm', 'wx-hot', 'wx-pleasant');
+        document.body.classList.add('wx-' + nextMode);
+        const lbl = document.getElementById('weatherAtmoLabel');
+        if (lbl) lbl.textContent = `${badge} · ${tempC}°C`;
+
+        if (nextMode !== mode || particles.length === 0) {
+          mode = nextMode;
+          buildParticles(mode);
+        }
+      };
+
+      function drawFrame() {
+        requestAnimationFrame(drawFrame);
+        if (!fxEnabled || document.hidden || reduceMotion) {
+          ctx.clearRect(0, 0, W, H);
+          return;
+        }
+        ctx.clearRect(0, 0, W, H);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        if (mode === 'cold') {
+          particles.forEach(p => {
+            p.wobble += 0.02;
+            p.x += p.vx + Math.sin(p.wobble) * 0.35;
+            p.y += p.vy;
+            if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+            if (p.x > W + 10) p.x = -10;
+            if (p.x < -10) p.x = W + 10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? `rgba(224,242,254,${p.a})` : `rgba(56,189,248,${p.a * 0.7})`;
+            ctx.fill();
+          });
+        } else if (mode === 'rain' || mode === 'storm') {
+          ctx.lineWidth = 1.1;
+          ctx.lineCap = 'round';
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y > H + 20) { p.y = -20; p.x = Math.random() * (W + 100); }
+            if (p.x < -20) p.x = W + 20;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len);
+            ctx.strokeStyle = isDark ? `rgba(186,230,253,${p.a})` : `rgba(14,116,144,${p.a})`;
+            ctx.stroke();
+          });
+          if (mode === 'storm') {
+            if (Date.now() - lastFlash > 11000 && Math.random() < 0.015) {
+              flashAlpha = 0.22;
+              lastFlash = Date.now();
+            }
+            if (flashAlpha > 0.005) {
+              ctx.fillStyle = `rgba(224,231,255,${flashAlpha})`;
+              ctx.fillRect(0, 0, W, H);
+              flashAlpha *= 0.86;
+            }
+          }
+        } else if (mode === 'fog' || mode === 'pleasant') {
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x - p.r > W) p.x = -p.r;
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            const col = mode === 'fog'
+              ? (isDark ? `rgba(203,213,225,${p.a})` : `rgba(148,163,184,${p.a * 1.3})`)
+              : (isDark ? `rgba(125,211,252,${p.a})` : `rgba(186,230,253,${p.a * 1.4})`);
+            grad.addColorStop(0, col);
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (mode === 'hot') {
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(251,146,60,${p.a})`;
+            ctx.fill();
+          });
+        }
+      }
+      buildParticles('cold');
+      drawFrame();
     })();
   </script>
 </body>
