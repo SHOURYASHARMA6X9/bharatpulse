@@ -482,6 +482,9 @@
         <button data-view="student" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition">
           Student Corner
         </button>
+        <button data-view="owners" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+          Owners <span class="ml-0.5 text-[10px] opacity-75">(4)</span>
+        </button>
         <button data-view="saved" type="button" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition inline-flex items-center gap-1.5">
           <span>Saved</span>
           <span id="savedCountBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300 font-bold">0</span>
@@ -509,6 +512,7 @@
       <button data-view="sports" type="button" class="mobile-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Sports Hub, Scoreboards &amp; Transfers</button>
       <button data-view="videos" type="button" class="mobile-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Videos &amp; Live Edu Wire</button>
       <button data-view="student" type="button" class="mobile-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Student Corner &amp; Quiz</button>
+      <button data-view="owners" type="button" class="mobile-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Owners &amp; 3D Work Split (100% &divide; 4)</button>
       <button data-view="saved" type="button" class="mobile-nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold flex items-center justify-between">
         <span>Saved Articles</span>
         <span id="mobileSavedCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300 font-bold">0</span>
@@ -1676,6 +1680,77 @@
             <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 pt-1">Last Date: 31 Dec 2026</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: OWNERS & 3D WORK DIVISION (100% / 4 = 25% EACH) ==================== -->
+    <section id="view-owners" class="hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+            <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+            BharatPulse Leadership &middot; 100% &divide; 4 Equal Partnership
+          </span>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
+            Founders &amp; Co-Owners — 3D Work Division &amp; Bios
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            All 4 owners share BharatPulse equally (<strong class="text-slate-900 dark:text-white">100% &divide; 4 = 25% each</strong>). Explore the interactive 3D work-split model and read every founder's bio &amp; responsibilities below.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="owners3DModePieBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition">
+            3D 100% &divide; 4 Pie
+          </button>
+          <button id="owners3DModePillarBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-orange-400 transition">
+            3D 4-Pillar Split
+          </button>
+          <button id="owners3DAutoOrbitBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-slate-800 text-emerald-300 border border-slate-700 transition">
+            Auto-Rotate: ON
+          </button>
+        </div>
+      </div>
+
+      <!-- 100% Divided by 4 Interactive Split Bar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Total BharatPulse Work Division: 100% &divide; 4 = 25% Each</span>
+          <span class="font-bold text-emerald-600 dark:text-emerald-400">4 Equal Quarters &middot; Click any share to inspect in 3D</span>
+        </div>
+        <div id="ownersSplitBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Interactive 3D Studio + Selected Owner Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 border border-slate-800 shadow-lg overflow-hidden flex flex-col">
+          <div class="px-4 py-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse"></span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-white">3D Work-Split Studio (Three.js)</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-300">Drag 360&deg; to rotate &middot; 25% &times; 4 = 100%</span>
+          </div>
+          <div class="relative flex-1 min-h-[340px] sm:min-h-[380px]">
+            <div id="owners3DStage" class="w-full h-[340px] sm:h-[380px] cursor-grab active:cursor-grabbing"></div>
+            <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur border border-white/10 text-[11px] font-bold text-orange-200">
+              100% &divide; 4 = 25% Equal Ownership
+            </div>
+            <div id="owners3DQuickPills" class="absolute bottom-3 left-3 right-3 flex flex-wrap justify-center gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="owners3DSpotlight" class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between"></div>
+      </div>
+
+      <!-- All 4 Founders & Co-Owners Complete Bio Cards -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            All 4 Owners — Profiles, Bios &amp; 25% Responsibilities
+          </h2>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300">4 &times; 25% = 100%</span>
+        </div>
+        <div id="ownersBioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </div>
     </section>
 
@@ -3104,7 +3179,7 @@
 
     function switchView(viewName) {
       state.view = viewName;
-      ['home', 'states', 'map', 'politics', 'sports', 'videos', 'student', 'saved'].forEach(v => {
+      ['home', 'states', 'map', 'politics', 'sports', 'videos', 'student', 'owners', 'saved'].forEach(v => {
         const el = document.getElementById('view-' + v);
         if (el) el.classList.toggle('hidden', v !== viewName);
       });
@@ -4470,6 +4545,7 @@
       renderStatesView();
       renderVideosView();
       renderStudentView();
+      if (typeof renderOwnersView === 'function' && window.OWNERS_TEAM_DATA) renderOwnersView();
       renderSavedView();
       if (window.lucide) lucide.createIcons();
     }
@@ -7890,6 +7966,489 @@
       tickPop();
       setInterval(tickPop, 2400);
     })();
+  
+    // ===================== OWNERS & 3D WORK DIVISION STUDIO (100% / 4 = 25% EACH) =====================
+    window.OWNERS_TEAM_DATA = [
+      {
+        id: 'shourya',
+        name: 'Shourya Sharma',
+        shortName: 'Shourya',
+        initials: 'SS',
+        role: 'Founder & Owner',
+        badge: 'Owner',
+        affiliation: 'Founder · BharatPulse',
+        sharePct: 25,
+        colorHex: '#f97316',
+        colorNum: 0xf97316,
+        domain: 'Core Platform, Live Architecture & Vision',
+        bio: 'Founder of BharatPulse who envisioned a fast, clutter-free Indian daily & student news hub. Leads the core web architecture, auto-syncing live RSS/market/weather pipelines, and overall product direction so every Indian reader and student gets verified updates in real time.',
+        responsibilities: [
+          'Core BharatPulse platform architecture & live deployment',
+          'Auto-updating RSS news, market indices & weather engine',
+          'Overall editorial roadmap, performance & product vision'
+        ],
+        instaHandle: '',
+        instaUrl: '',
+        githubUrl: 'https://github.com/SHOURYASHARMA6X9/bharatpulse',
+        footerPhotoMatch: ''
+      },
+      {
+        id: 'aditya',
+        name: 'Aditya Nagar',
+        shortName: 'Aditya',
+        initials: 'AN',
+        role: 'Co-Owner',
+        badge: 'Co-Owner',
+        affiliation: 'B.Tech AI 1st Yr · Amity University',
+        sharePct: 25,
+        colorHex: '#3b82f6',
+        colorNum: 0x3b82f6,
+        domain: 'AI Features, News Automation & Student Corner',
+        bio: 'B.Tech Artificial Intelligence 1st-year student at Amity University and Co-Owner of BharatPulse. Focuses on intelligent news summarization, Hindi voice narration workflows, and powering the Student Corner with live exam alerts, NSP scholarships, and daily current-affairs quizzes.',
+        responsibilities: [
+          'AI-assisted news brief structuring & Hindi audio features',
+          'Student Corner exam calendar, scholarships & daily quiz',
+          'Smart categorization, language translation & automation'
+        ],
+        instaHandle: '@adii_naagarrr',
+        instaUrl: 'https://www.instagram.com/adii_naagarrr?utm_source=qr&hvrq=NHJrNGw0ZGkwdWlm',
+        githubUrl: '',
+        footerPhotoMatch: 'adii_naagarrr'
+      },
+      {
+        id: 'ritanshu',
+        name: 'Ritanshu Nagar AKA GUJJAR',
+        shortName: 'Ritanshu',
+        initials: 'RN',
+        role: 'Co-Owner',
+        badge: 'Co-Owner',
+        affiliation: 'B.Tech AI 1st Yr · Amity University',
+        sharePct: 25,
+        colorHex: '#10b981',
+        colorNum: 0x10b981,
+        domain: 'All 36 State Desks, Bharat Map & Community',
+        bio: 'B.Tech Artificial Intelligence 1st-year student at Amity University and Co-Owner of BharatPulse. Champions pan-India regional coverage across all 28 States & 8 UTs, the interactive Bharat Map (ruling parties & state-wise population), and student community growth.',
+        responsibilities: [
+          'All 28 States & 8 UTs regional desks & landmark visuals',
+          'Bharat Map party governance & state-wise population data',
+          'Campus outreach, reader engagement & community growth'
+        ],
+        instaHandle: '@ritanshu_nagar9102',
+        instaUrl: 'https://www.instagram.com/ritanshu_nagar9102?fqnt=OGNucHd3bjdkajhv',
+        githubUrl: '',
+        footerPhotoMatch: 'ritanshu_nagar9102'
+      },
+      {
+        id: 'raghav',
+        name: 'Raghav Raj Rana',
+        shortName: 'Raghav',
+        initials: 'RR',
+        role: 'Co-Owner',
+        badge: 'Co-Owner',
+        affiliation: 'B.Tech AI 1st Yr · Amity University',
+        sharePct: 25,
+        colorHex: '#a855f7',
+        colorNum: 0xa855f7,
+        domain: '3D Visuals, Live Media & Editorial Polish',
+        bio: 'B.Tech Artificial Intelligence 1st-year student at Amity University and Co-Owner of BharatPulse. Drives interactive 3D data experiences, verified YouTube news video curation, Sports Hub updates, and clean mobile-first UI polish across every section.',
+        responsibilities: [
+          'Interactive 3D visualizations (Election & Team Studios)',
+          'Official YouTube news video wire & Sports Hub curation',
+          'Cross-device UI design, dark mode & visual quality'
+        ],
+        instaHandle: '@raghav_raj_rana1983',
+        instaUrl: 'https://www.instagram.com/raghav_raj_rana1983?cnvx=ZHhjaTZyMm1ndWly',
+        githubUrl: '',
+        footerPhotoMatch: 'raghav_raj_rana1983'
+      }
+    ];
+
+    var ownersSelectedId = 'shourya';
+    var owners3DMode = 'pie';
+    var owners3DAutoOrbit = true;
+    var o3dScene = null, o3dCamera = null, o3dRenderer = null, o3dGroup = null;
+    var o3dDragging = false, o3dLastX = 0, o3dLastY = 0;
+    var o3dRotY = 0.35, o3dRotX = 0.42;
+    var o3dAnimStarted = false;
+
+    function getOwnerPhotoSrc(owner) {
+      if (!owner.footerPhotoMatch) return '';
+      const link = document.querySelector(`footer a[href*="${owner.footerPhotoMatch}"] img`);
+      return link ? link.getAttribute('src') : '';
+    }
+
+    function selectOwnerIn3D(ownerId) {
+      ownersSelectedId = ownerId;
+      renderOwnersView();
+    }
+
+    function buildOwners3DGeometry() {
+      if (!o3dGroup || !window.THREE || !window.OWNERS_TEAM_DATA) return;
+      while (o3dGroup.children.length > 0) {
+        o3dGroup.remove(o3dGroup.children[0]);
+      }
+
+      const baseRingGeo = new THREE.RingGeometry(2.85, 2.95, 64);
+      const baseRingMat = new THREE.MeshBasicMaterial({ color: 0x334155, side: THREE.DoubleSide, transparent: true, opacity: 0.7 });
+      const baseRing = new THREE.Mesh(baseRingGeo, baseRingMat);
+      baseRing.rotation.x = -Math.PI / 2;
+      baseRing.position.y = -1.25;
+      o3dGroup.add(baseRing);
+
+      if (owners3DMode === 'pie') {
+        const outerR = 2.45;
+        const innerR = 0.78;
+        const gap = 0.045;
+        window.OWNERS_TEAM_DATA.forEach((owner, idx) => {
+          const isSel = owner.id === ownersSelectedId;
+          const startA = idx * (Math.PI / 2) + gap;
+          const endA = (idx + 1) * (Math.PI / 2) - gap;
+          const midA = (startA + endA) / 2;
+
+          const shape = new THREE.Shape();
+          shape.absarc(0, 0, outerR, startA, endA, false);
+          shape.absarc(0, 0, innerR, endA, startA, true);
+          shape.closePath();
+
+          const depth = isSel ? 0.92 : 0.62;
+          const geo = new THREE.ExtrudeGeometry(shape, {
+            depth,
+            bevelEnabled: true,
+            bevelThickness: 0.06,
+            bevelSize: 0.05,
+            bevelSegments: 3
+          });
+          geo.rotateX(-Math.PI / 2);
+
+          const mat = new THREE.MeshStandardMaterial({
+            color: owner.colorNum,
+            roughness: 0.28,
+            metalness: 0.25,
+            emissive: owner.colorNum,
+            emissiveIntensity: isSel ? 0.42 : 0.14
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          const pull = isSel ? 0.28 : 0.06;
+          mesh.position.set(Math.cos(midA) * pull, isSel ? -0.15 : -0.45, -Math.sin(midA) * pull);
+          o3dGroup.add(mesh);
+
+          const orbGeo = new THREE.SphereGeometry(isSel ? 0.22 : 0.15, 20, 20);
+          const orbMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: owner.colorNum,
+            emissiveIntensity: isSel ? 0.85 : 0.45
+          });
+          const orb = new THREE.Mesh(orbGeo, orbMat);
+          orb.position.set(Math.cos(midA) * (1.62 + pull), (isSel ? 1.15 : 0.68), -Math.sin(midA) * (1.62 + pull));
+          o3dGroup.add(orb);
+        });
+
+        const coreGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.95, 32);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x0f172a,
+          metalness: 0.6,
+          roughness: 0.2,
+          emissive: 0xf97316,
+          emissiveIntensity: 0.28
+        });
+        const core = new THREE.Mesh(coreGeo, coreMat);
+        core.position.y = -0.15;
+        o3dGroup.add(core);
+
+        const haloGeo = new THREE.TorusGeometry(0.62, 0.035, 16, 48);
+        const haloMat = new THREE.MeshBasicMaterial({ color: 0xfdba74 });
+        const halo = new THREE.Mesh(haloGeo, haloMat);
+        halo.rotation.x = Math.PI / 2;
+        halo.position.y = 0.36;
+        o3dGroup.add(halo);
+      } else {
+        const spacing = 1.65;
+        const startX = -((window.OWNERS_TEAM_DATA.length - 1) * spacing) / 2;
+        window.OWNERS_TEAM_DATA.forEach((owner, idx) => {
+          const isSel = owner.id === ownersSelectedId;
+          const h = isSel ? 2.85 : 2.35;
+          const x = startX + idx * spacing;
+
+          const colGeo = new THREE.BoxGeometry(0.95, h, 0.95);
+          const colMat = new THREE.MeshStandardMaterial({
+            color: owner.colorNum,
+            roughness: 0.25,
+            metalness: 0.3,
+            emissive: owner.colorNum,
+            emissiveIntensity: isSel ? 0.45 : 0.16
+          });
+          const col = new THREE.Mesh(colGeo, colMat);
+          col.position.set(x, -1.2 + h / 2, 0);
+          o3dGroup.add(col);
+
+          const crownGeo = new THREE.TorusGeometry(0.56, 0.04, 14, 36);
+          const crownMat = new THREE.MeshBasicMaterial({ color: isSel ? 0xffffff : owner.colorNum });
+          const crown = new THREE.Mesh(crownGeo, crownMat);
+          crown.rotation.x = Math.PI / 2;
+          crown.position.set(x, -1.2 + h + 0.28, 0);
+          o3dGroup.add(crown);
+        });
+
+        const planeGeo = new THREE.PlaneGeometry(7.2, 2.2);
+        const planeMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.DoubleSide
+        });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.y = 1.15;
+        o3dGroup.add(plane);
+      }
+    }
+
+    function initOwners3DStage() {
+      const stage = document.getElementById('owners3DStage');
+      if (!stage || !window.THREE) return;
+      const w = stage.clientWidth || 620;
+      const h = stage.clientHeight || 360;
+      if (o3dRenderer) {
+        o3dCamera.aspect = w / h;
+        o3dCamera.updateProjectionMatrix();
+        o3dRenderer.setSize(w, h);
+        buildOwners3DGeometry();
+        return;
+      }
+
+      o3dScene = new THREE.Scene();
+      o3dCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      o3dCamera.position.set(0, 3.3, 7.2);
+      o3dCamera.lookAt(0, -0.1, 0);
+
+      o3dRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      o3dRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      o3dRenderer.setSize(w, h);
+      stage.innerHTML = '';
+      stage.appendChild(o3dRenderer.domElement);
+
+      o3dScene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const d1 = new THREE.DirectionalLight(0xffedd5, 0.95);
+      d1.position.set(6, 10, 8);
+      o3dScene.add(d1);
+      const d2 = new THREE.DirectionalLight(0x38bdf8, 0.55);
+      d2.position.set(-7, 5, -6);
+      o3dScene.add(d2);
+
+      o3dGroup = new THREE.Group();
+      o3dScene.add(o3dGroup);
+      buildOwners3DGeometry();
+
+      const dom = o3dRenderer.domElement;
+      dom.addEventListener('pointerdown', (e) => {
+        o3dDragging = true;
+        o3dLastX = e.clientX;
+        o3dLastY = e.clientY;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!o3dDragging) return;
+        const dx = e.clientX - o3dLastX;
+        const dy = e.clientY - o3dLastY;
+        o3dLastX = e.clientX;
+        o3dLastY = e.clientY;
+        o3dRotY += dx * 0.01;
+        o3dRotX = Math.max(-0.5, Math.min(1.1, o3dRotX + dy * 0.008));
+      });
+      window.addEventListener('pointerup', () => { o3dDragging = false; });
+
+      if (!o3dAnimStarted) {
+        o3dAnimStarted = true;
+        const tick = () => {
+          requestAnimationFrame(tick);
+          if (!o3dRenderer || !o3dScene || !o3dCamera || !o3dGroup) return;
+          if (state.view === 'owners') {
+            if (owners3DAutoOrbit && !o3dDragging) o3dRotY += 0.0065;
+            o3dGroup.rotation.y = o3dRotY;
+            o3dGroup.rotation.x = o3dRotX;
+            o3dRenderer.render(o3dScene, o3dCamera);
+          }
+        };
+        tick();
+      }
+    }
+
+    function renderOwnersView() {
+      const splitBar = document.getElementById('ownersSplitBar');
+      const quickPills = document.getElementById('owners3DQuickPills');
+      const spotlight = document.getElementById('owners3DSpotlight');
+      const bioGrid = document.getElementById('ownersBioGrid');
+      if (!splitBar || !spotlight || !bioGrid || !window.OWNERS_TEAM_DATA) return;
+
+      const selected = window.OWNERS_TEAM_DATA.find(o => o.id === ownersSelectedId) || window.OWNERS_TEAM_DATA[0];
+
+      splitBar.innerHTML = window.OWNERS_TEAM_DATA.map(o => {
+        const active = o.id === selected.id;
+        return `
+          <button type="button" onclick="selectOwnerIn3D('${o.id}')" class="text-left p-2.5 rounded-xl border transition ${active ? 'border-slate-900 dark:border-white ring-2 ring-orange-400/60 bg-slate-50 dark:bg-slate-800' : 'border-slate-200 dark:border-slate-800 hover:border-orange-300 bg-white dark:bg-slate-900'}">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${o.shortName}</span>
+              <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md text-white" style="background:${o.colorHex}">25%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-2 overflow-hidden">
+              <div class="h-full rounded-full" style="width:100%; background:${o.colorHex}"></div>
+            </div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-1">${o.domain}</div>
+          </button>
+        `;
+      }).join('');
+
+      if (quickPills) {
+        quickPills.innerHTML = window.OWNERS_TEAM_DATA.map(o => {
+          const active = o.id === selected.id;
+          return `
+            <button type="button" onclick="selectOwnerIn3D('${o.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur border transition ${active ? 'bg-white text-slate-950 border-white shadow' : 'bg-black/60 text-white border-white/20 hover:bg-black/80'}">
+              <span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${o.colorHex}"></span>${o.shortName} &middot; 25%
+            </button>
+          `;
+        }).join('');
+      }
+
+      const selPhoto = getOwnerPhotoSrc(selected);
+      spotlight.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="p-[2.5px] rounded-full shrink-0" style="background:linear-gradient(135deg, ${selected.colorHex}, #ec4899, #10b981)">
+              ${selPhoto
+                ? `<img src="${selPhoto}" alt="${selected.name}" class="w-16 h-16 rounded-full object-cover border-2 border-white dark:border-slate-900" />`
+                : `<div class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center font-editorial font-bold text-xl border-2 border-white dark:border-slate-900">${selected.initials}</div>`
+              }
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white" style="background:${selected.colorHex}">${selected.badge}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">25% Work Share (1/4)</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-slate-900 dark:text-white mt-1 leading-tight">${selected.name}</h3>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${selected.affiliation}</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color:${selected.colorHex}">25% Division Domain</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-white">${selected.domain}</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">${selected.bio}</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Key Responsibilities (25% of 100%)</div>
+            <ul class="space-y-1.5">
+              ${selected.responsibilities.map(r => `
+                <li class="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style="background:${selected.colorHex}"></span>
+                  <span>${r}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Equal Partner &middot; 25% of 100%</span>
+          ${selected.instaUrl
+            ? `<a href="${selected.instaUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white hover:opacity-95 transition inline-flex items-center gap-1.5">Instagram (${selected.instaHandle}) &rarr;</a>`
+            : `<a href="${selected.githubUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-orange-600 text-white hover:opacity-95 transition inline-flex items-center gap-1.5">BharatPulse GitHub &rarr;</a>`
+          }
+        </div>
+      `;
+
+      bioGrid.innerHTML = window.OWNERS_TEAM_DATA.map(o => {
+        const photo = getOwnerPhotoSrc(o);
+        const active = o.id === selected.id;
+        return `
+          <article class="rounded-2xl bg-white dark:bg-slate-900 border ${active ? 'border-orange-400 dark:border-orange-500 ring-2 ring-orange-400/25' : 'border-slate-200/80 dark:border-slate-800'} p-5 shadow-sm flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="p-[2px] rounded-full shrink-0" style="background:linear-gradient(135deg, ${o.colorHex}, #ec4899, #10b981)">
+                    ${photo
+                      ? `<img src="${photo}" alt="${o.name}" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900" />`
+                      : `<div class="w-14 h-14 rounded-full bg-slate-900 text-white flex items-center justify-center font-editorial font-bold text-lg border-2 border-white dark:border-slate-900">${o.initials}</div>`
+                    }
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase text-white" style="background:${o.colorHex}">${o.badge}</span>
+                      <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${o.affiliation}</span>
+                    </div>
+                    <h3 class="font-editorial text-lg font-bold text-slate-900 dark:text-white mt-0.5 truncate">${o.name}</h3>
+                  </div>
+                </div>
+                <div class="shrink-0 text-right">
+                  <div class="text-lg font-extrabold leading-none" style="color:${o.colorHex}">25%</div>
+                  <div class="text-[10px] font-bold text-slate-400 uppercase mt-0.5">of 100%</div>
+                </div>
+              </div>
+
+              <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full" style="width:25%; background:${o.colorHex}"></div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">${o.domain}</div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${o.bio}</p>
+              </div>
+
+              <ul class="space-y-1 pt-1">
+                ${o.responsibilities.map(r => `
+                  <li class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.colorHex}"></span>
+                    <span>${r}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="selectOwnerIn3D('${o.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 hover:border-orange-400 text-slate-700 dark:text-slate-200 transition">
+                ${active ? 'Selected in 3D ✓' : 'Highlight in 3D'}
+              </button>
+              ${o.instaUrl
+                ? `<a href="${o.instaUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-pink-600 dark:text-pink-400 hover:underline">${o.instaHandle} &rarr;</a>`
+                : `<a href="${o.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline">Founder Repo &rarr;</a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const pieBtn = document.getElementById('owners3DModePieBtn');
+      const pilBtn = document.getElementById('owners3DModePillarBtn');
+      const orbBtn = document.getElementById('owners3DAutoOrbitBtn');
+      if (pieBtn && pilBtn) {
+        pieBtn.className = owners3DMode === 'pie'
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-orange-400 transition';
+        pilBtn.className = owners3DMode === 'pillars'
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-orange-400 transition';
+      }
+      if (orbBtn) {
+        orbBtn.textContent = owners3DAutoOrbit ? 'Auto-Rotate: ON' : 'Auto-Rotate: OFF';
+      }
+
+      if (state.view === 'owners') {
+        requestAnimationFrame(() => initOwners3DStage());
+      }
+    }
+
+    (function bindOwners3DControls() {
+      const pieBtn = document.getElementById('owners3DModePieBtn');
+      const pilBtn = document.getElementById('owners3DModePillarBtn');
+      const orbBtn = document.getElementById('owners3DAutoOrbitBtn');
+      if (pieBtn) pieBtn.addEventListener('click', () => { owners3DMode = 'pie'; renderOwnersView(); });
+      if (pilBtn) pilBtn.addEventListener('click', () => { owners3DMode = 'pillars'; renderOwnersView(); });
+      if (orbBtn) orbBtn.addEventListener('click', () => { owners3DAutoOrbit = !owners3DAutoOrbit; renderOwnersView(); });
+      window.addEventListener('resize', () => {
+        if (state.view === 'owners' && o3dRenderer) initOwners3DStage();
+      });
+      renderOwnersView();
+    })();
+
   </script>
 </body>
 </html>
