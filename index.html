@@ -235,9 +235,70 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* Opening 1.5s Splash Overlay */
+    @keyframes bpSplashBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    @keyframes bpSplashRise {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bp-splash-card {
+      animation: bpSplashRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bp-splash-progress {
+      animation: bpSplashBar 1.5s linear forwards;
+    }
+    #bpSplashOverlay.bp-splash-hide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 overflow-x-hidden">
+  <!-- 1.5s Opening Splash Overlay: BharatPulse — Founded by Shourya Sharma -->
+  <div id="bpSplashOverlay" class="fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-6 select-none cursor-pointer" role="status" aria-label="Welcome to BharatPulse, Founded by Shourya Sharma">
+    <div class="bp-splash-card relative max-w-md w-full rounded-3xl bg-slate-900/90 border border-slate-800/90 shadow-2xl overflow-hidden text-center px-8 py-9">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 via-white to-emerald-500"></div>
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 text-white font-editorial font-bold text-2xl shadow-lg shadow-orange-600/30 mb-4">
+        BP
+      </div>
+      <h1 class="font-editorial font-bold text-3xl sm:text-4xl tracking-tight text-white">
+        Bharat<span class="text-orange-400">Pulse</span>
+      </h1>
+      <p class="mt-1.5 text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+        India Daily &amp; All-States Live News
+      </p>
+      <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/15 via-white/10 to-emerald-500/15 border border-orange-400/30">
+        <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-wide text-slate-100">
+          Founded by <span class="text-orange-300">Shourya Sharma</span>
+        </span>
+      </div>
+      <div class="mt-7 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+        <div class="bp-splash-progress h-full bg-gradient-to-r from-orange-500 via-amber-300 to-emerald-500 rounded-full"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const ov = document.getElementById('bpSplashOverlay');
+      if (!ov) return;
+      let closed = false;
+      function dismissSplash() {
+        if (closed) return;
+        closed = true;
+        ov.classList.add('bp-splash-hide');
+        setTimeout(() => { ov.style.display = 'none'; }, 360);
+      }
+      ov.addEventListener('click', dismissSplash);
+      setTimeout(dismissSplash, 1500);
+    })();
+  </script>
+
 
   <!-- Tricolour Top Accent -->
   <div class="h-1 w-full bg-gradient-to-r from-orange-500 via-white to-emerald-600"></div>
@@ -269,11 +330,21 @@
         <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-100 transition text-xs font-semibold">
           <span id="langToggleLabel">EN / हिंदी</span>
         </button>
+        <button id="liveLocBtn" type="button" title="Real-time auto location (click to refresh GPS)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-200 transition text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liveLocLabel">Locating...</span>
+        </button>
         <button id="myStateQuickBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-100 transition text-xs font-medium">
           <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
           <span id="myStateQuickLabel">My State: Uttar Pradesh</span>
         </button>
+        <span id="liveUsersPill" title="Active viewers on BharatPulse right now" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-slate-200 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liveUsersCount">1</span>
+          <span class="hidden sm:inline text-slate-400">Online</span>
+        </span>
         <button id="mobileLoginBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-700 hover:bg-blue-600 text-white transition text-xs font-bold">
+          <img id="mobileLoginAvatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover border border-white/60" />
           <i id="mobileLoginIcon" data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span id="mobileLoginLabel">Mobile Login</span>
         </button>
@@ -485,28 +556,57 @@
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">Live Weather</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <select id="weatherCitySelect" aria-label="Select city for live weather" class="text-[11px] font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-sky-500">
+                <select id="weatherCitySelect" aria-label="Select city for live weather" class="max-w-[155px] text-[11px] font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-sky-500">
                   <option value="ghaziabad">Ghaziabad (Vaishali)</option>
-                  <option value="delhi">New Delhi</option>
+                  <option value="delhi">New Delhi (DL)</option>
                   <option value="lucknow">Lucknow (UP)</option>
                   <option value="mumbai">Mumbai (MH)</option>
                   <option value="bengaluru">Bengaluru (KA)</option>
                   <option value="chennai">Chennai (TN)</option>
                   <option value="kolkata">Kolkata (WB)</option>
                   <option value="hyderabad">Hyderabad (TG)</option>
+                  <option value="amaravati">Amaravati (AP)</option>
                   <option value="jaipur">Jaipur (RJ)</option>
                   <option value="patna">Patna (BR)</option>
                   <option value="bhopal">Bhopal (MP)</option>
                   <option value="ahmedabad">Ahmedabad (GJ)</option>
-                  <option value="chandigarh">Chandigarh</option>
-                  <option value="guwahati">Guwahati (AS)</option>
-                  <option value="thiruvananthapuram">Thiruvananthapuram (KL)</option>
+                  <option value="chandigarh">Chandigarh (PB/HR/CH)</option>
+                  <option value="dehradun">Dehradun (UK)</option>
+                  <option value="shimla">Shimla (HP)</option>
                   <option value="srinagar">Srinagar (JK)</option>
+                  <option value="leh">Leh (Ladakh)</option>
+                  <option value="ranchi">Ranchi (JH)</option>
+                  <option value="raipur">Raipur (CG)</option>
+                  <option value="bhubaneswar">Bhubaneswar (OD)</option>
+                  <option value="panaji">Panaji (GA)</option>
+                  <option value="thiruvananthapuram">Thiruvananthapuram (KL)</option>
+                  <option value="puducherry">Puducherry (PY)</option>
+                  <option value="guwahati">Guwahati (AS)</option>
+                  <option value="itanagar">Itanagar (AR)</option>
+                  <option value="shillong">Shillong (ML)</option>
+                  <option value="imphal">Imphal (MN)</option>
+                  <option value="aizawl">Aizawl (MZ)</option>
+                  <option value="kohima">Kohima (NL)</option>
+                  <option value="agartala">Agartala (TR)</option>
+                  <option value="gangtok">Gangtok (SK)</option>
+                  <option value="portblair">Sri Vijaya Puram (AN)</option>
+                  <option value="kavaratti">Kavaratti (LD)</option>
+                  <option value="daman">Daman (DNHDD)</option>
                 </select>
                 <button id="refreshWeatherBtn" type="button" title="Refresh live weather" class="p-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition">
                   <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                 </button>
               </div>
+            </div>
+            <!-- Search ANY Location in India (All Cities, Towns & Villages) -->
+            <div class="relative">
+              <div class="flex items-center gap-1.5">
+                <input id="weatherSearchInput" type="text" placeholder="Search any city, town or village in India..." class="w-full text-[11px] bg-white/90 dark:bg-slate-800/90 border border-sky-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-500" />
+                <button id="weatherSearchBtn" type="button" title="Search Indian location weather" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 dark:bg-sky-700 dark:hover:bg-sky-600 text-white text-[11px] font-bold shrink-0 transition">
+                  Go
+                </button>
+              </div>
+              <div id="weatherSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 z-30 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg overflow-hidden divide-y divide-slate-100 dark:divide-slate-800"></div>
             </div>
             <div class="flex items-center justify-between gap-3">
               <div>
@@ -1274,7 +1374,7 @@
             <!-- Co-Owner: Aditya Nagar -->
             <a href="https://www.instagram.com/adii_naagarrr?utm_source=qr&amp;hvrq=NHJrNGw0ZGkwdWlm" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700 hover:border-pink-400 dark:hover:border-pink-500 hover:shadow-md transition">
               <div class="p-[2px] rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 shrink-0 group-hover:scale-105 transition">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-600 to-purple-700 text-white flex items-center justify-center font-extrabold text-xs tracking-wide border-2 border-white dark:border-slate-900">AN</div>
+                <img src="data:image/jpeg;base64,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" alt="Aditya Nagar" class="w-11 h-11 rounded-full object-cover border-2 border-white dark:border-slate-900" />
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
@@ -1288,7 +1388,7 @@
             <!-- Co-Owner: Ritanshu Nagar AKA GUJJAR -->
             <a href="https://www.instagram.com/ritanshu_nagar9102?fqnt=OGNucHd3bjdkajhv" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700 hover:border-pink-400 dark:hover:border-pink-500 hover:shadow-md transition">
               <div class="p-[2px] rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 shrink-0 group-hover:scale-105 transition">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuchsia-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-xs tracking-wide border-2 border-white dark:border-slate-900">RN</div>
+                <img src="data:image/jpeg;base64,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" alt="Ritanshu Nagar AKA GUJJAR" class="w-11 h-11 rounded-full object-cover border-2 border-white dark:border-slate-900" />
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
@@ -1302,7 +1402,7 @@
             <!-- Co-Owner: Raghav Raj Rana -->
             <a href="https://www.instagram.com/raghav_raj_rana1983?cnvx=ZHhjaTZyMm1ndWly" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700 hover:border-pink-400 dark:hover:border-pink-500 hover:shadow-md transition">
               <div class="p-[2px] rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 shrink-0 group-hover:scale-105 transition">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-600 to-orange-600 text-white flex items-center justify-center font-extrabold text-xs tracking-wide border-2 border-white dark:border-slate-900">RR</div>
+                <img src="data:image/jpeg;base64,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" alt="Raghav Raj Rana" class="w-11 h-11 rounded-full object-cover border-2 border-white dark:border-slate-900" />
               </div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
@@ -1533,30 +1633,61 @@
           </div>
         </div>
 
-        <!-- Step 3: Logged-In Profile View -->
-        <div id="loginStepProfile" class="hidden space-y-4">
-          <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">
-              <i data-lucide="user-check" class="w-5 h-5"></i>
+        <!-- Step 3: Logged-In User Profile (Photo, Name, Email & Phone) -->
+        <div id="loginStepProfile" class="hidden space-y-3.5">
+          <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center gap-3.5">
+            <div class="relative shrink-0">
+              <img id="profileAvatarPreview" src="" alt="Profile photo" class="hidden w-14 h-14 rounded-full object-cover border-2 border-emerald-500 shadow-sm" />
+              <div id="profileAvatarFallback" class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg border-2 border-emerald-300 dark:border-emerald-700">
+                <i data-lucide="user-check" class="w-6 h-6"></i>
+              </div>
+              <label for="profilePhotoInput" title="Upload profile photo" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-orange-600 hover:bg-orange-500 text-white flex items-center justify-center cursor-pointer shadow-md border-2 border-white dark:border-slate-900">
+                <i data-lucide="camera" class="w-3 h-3"></i>
+              </label>
+              <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
             </div>
-            <div>
-              <div class="text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">Verified Mobile Session</div>
-              <div id="loggedInPhoneFull" class="text-sm font-extrabold text-slate-900 dark:text-white">+91</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Verified Member</div>
+              <div id="profileDisplayName" class="text-sm font-extrabold text-slate-900 dark:text-white truncate">BharatPulse Reader</div>
+              <div id="loggedInPhoneFull" class="text-xs font-semibold text-slate-600 dark:text-slate-300">+91</div>
+              <div id="profileDisplayEmail" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></div>
             </div>
           </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="profileNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Profile Name</label>
+              <input id="profileNameInput" type="text" maxlength="50" placeholder="Enter your full name" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div>
+              <label for="profileEmailInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
+              <input id="profileEmailInput" type="email" maxlength="80" placeholder="you@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <label for="profilePhotoInput" class="text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Upload / Change Photo</label>
+              <button id="removeProfilePhotoBtn" type="button" class="hidden text-xs font-semibold text-slate-500 hover:text-red-600">Remove Photo</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-2 gap-2.5 text-center">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Pinned State</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">Pinned State</div>
               <div id="profilePinnedState" class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">Uttar Pradesh</div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Saved Stories</div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">Saved Stories</div>
               <div id="profileSavedCount" class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">0</div>
             </div>
           </div>
-          <button id="logoutBtn" type="button" class="w-full py-2.5 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 text-sm font-bold transition">
-            Sign Out
-          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="saveProfileBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition shadow-sm">
+              Save Profile
+            </button>
+            <button id="logoutBtn" type="button" class="px-4 py-2.5 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-sm font-bold transition">
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -2524,7 +2655,7 @@
           </div>
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
             <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <span>${article.source} &middot; ${article.readTime}</span>
+              <span>${article.source} &middot; <span ${article.publishedMs ? `data-issued-ms="${article.publishedMs}"` : ''}>${article.publishedMs ? formatIssuedIST(article.publishedMs) : (article.date || 'Verified')}</span></span>
               ${state.readIds.includes(article.id) ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Read</span>' : ''}
             </div>
             <div class="flex items-center gap-1.5">
@@ -3380,45 +3511,86 @@
       }
     }
 
+    function parseRssTimestamp(pubDateStr) {
+      if (!pubDateStr) return Date.now();
+      let s = String(pubDateStr).trim();
+      // rss2json returns UTC timestamps like "2026-12-15 18:30:00" without timezone suffix
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) {
+        s = s.replace(' ', 'T') + 'Z';
+      }
+      const ms = Date.parse(s);
+      return Number.isFinite(ms) ? ms : Date.now();
+    }
+
+    function formatIssuedIST(ms) {
+      const d = new Date(ms);
+      const istTime = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(d);
+      const diffMins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+      let rel = '';
+      if (diffMins < 1) rel = ' · Just now';
+      else if (diffMins < 60) rel = ` · ${diffMins}m ago`;
+      else if (diffMins < 1440) rel = ` · ${Math.floor(diffMins / 60)}h ago`;
+      return `${istTime} IST${rel}`;
+    }
+
+    function refreshIssuedTimestamps() {
+      document.querySelectorAll('[data-issued-ms]').forEach(el => {
+        const ms = Number(el.getAttribute('data-issued-ms'));
+        if (Number.isFinite(ms)) el.textContent = formatIssuedIST(ms);
+      });
+    }
+    setInterval(refreshIssuedTimestamps, 30000);
+
     async function syncLiveHeadlines() {
       const btn = document.getElementById('liveRefreshLabel');
       if (btn) btn.textContent = 'Syncing...';
       try {
-        const feedUrl = state.lang === 'hi' ? 'https://navbharattimes.indiatimes.com/rssfeedsdefault.cms' : 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms';
+        const isHi = state.lang === 'hi';
+        const feedUrl = isHi ? 'https://navbharattimes.indiatimes.com/rssfeedsdefault.cms' : 'https://timesofindia.indiatimes.com/rssfeedstopstories.cms';
         const resp = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl));
         if (!resp.ok) throw new Error('Feed unavailable');
         const data = await resp.json();
         if (data && Array.isArray(data.items) && data.items.length > 0) {
-          let added = 0;
-          data.items.slice(0, 4).forEach((item, i) => {
-            const id = 'live-rss-' + i;
-            if (!NEWS_ARTICLES.some(a => a.id === id) && item.title) {
-              const cleanDesc = (item.description || '').replace(/<[^>]*>/g, '').trim() || 'Live national dispatch fetched from public Indian RSS feed.';
-              NEWS_ARTICLES.unshift({
-                id,
-                title: item.title.trim(),
-                category: 'Politics',
-                state: 'National',
-                date: 'LIVE',
-                readTime: '1 min read',
-                source: 'Live RSS Feed',
-                summary: cleanDesc.slice(0, 180),
-                body: cleanDesc,
-                studentNote: 'Live synced headline — verify details with official releases when using for exam notes.'
-              });
-              added++;
-            }
+          // Remove stale live-rss items so newly issued stories always appear at the top with exact issue times
+          for (let idx = NEWS_ARTICLES.length - 1; idx >= 0; idx--) {
+            if (String(NEWS_ARTICLES[idx].id).startsWith('live-rss-')) NEWS_ARTICLES.splice(idx, 1);
+          }
+          const freshItems = data.items.slice(0, 6).filter(it => it && it.title);
+          freshItems.slice().reverse().forEach((item, revIdx) => {
+            const i = freshItems.length - 1 - revIdx;
+            const publishedMs = parseRssTimestamp(item.pubDate);
+            const cleanDesc = (item.description || '').replace(/<[^>]*>/g, '').trim() || 'Live national dispatch fetched from Indian RSS feed.';
+            NEWS_ARTICLES.unshift({
+              id: 'live-rss-' + i,
+              title: item.title.trim(),
+              category: 'Politics',
+              state: 'National',
+              date: formatIssuedIST(publishedMs),
+              publishedMs,
+              readTime: formatIssuedIST(publishedMs),
+              source: isHi ? 'Navbharat Times' : 'Times of India',
+              summary: cleanDesc.slice(0, 180),
+              body: cleanDesc,
+              studentNote: 'Live synced dispatch — check official government or exam portals for formal notifications.'
+            });
           });
           state.liveSynced = true;
           if (btn) btn.textContent = 'Live ✓';
           renderAll();
-          showToast(added > 0 ? `Synced ${added} live Indian headlines!` : 'Already up to date!');
+          showToast(`Synced ${freshItems.length} live headlines with real IST issue times!`);
           return;
         }
         throw new Error('Empty feed');
       } catch (err) {
         if (btn) btn.textContent = 'Verified ✓';
-        showToast('Showing verified 15 Dec 2026 India edition');
+        showToast('Showing verified India edition');
       }
     }
 
@@ -3463,7 +3635,7 @@
         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${article.state}</span>
       `;
       document.getElementById('modalTitle').textContent = article.title;
-      document.getElementById('modalMeta').textContent = `${article.date} · Source: ${article.source} · ${article.readTime}`;
+      document.getElementById('modalMeta').textContent = `Issued: ${article.publishedMs ? formatIssuedIST(article.publishedMs) : article.date} · Source: ${article.source}`;
       document.getElementById('modalBody').textContent = article.body;
       document.getElementById('modalStudentNote').textContent = article.studentNote;
       const waText = encodeURIComponent(`*${article.title}* (${article.date})\n${article.summary}\n\nStudent Takeaway: ${article.studentNote}\n— via BharatPulse`);
@@ -3825,19 +3997,71 @@
       return '+91 ' + num.slice(0, 2) + '••••' + num.slice(6);
     }
 
+    function getAllUserProfiles() {
+      try { return JSON.parse(localStorage.getItem('bp_user_profiles') || '{}') || {}; } catch (e) { return {}; }
+    }
+    function getCurrentUserProfile() {
+      if (!state.userMobile) return null;
+      const all = getAllUserProfiles();
+      return all[state.userMobile] || { name: '', email: '', photo: '', phone: state.userMobile };
+    }
+    function saveCurrentUserProfile(profile) {
+      if (!state.userMobile) return;
+      const all = getAllUserProfiles();
+      all[state.userMobile] = { ...profile, phone: state.userMobile };
+      try { localStorage.setItem('bp_user_profiles', JSON.stringify(all)); } catch (e) {}
+    }
+
+    function renderProfileModalFields() {
+      const prof = getCurrentUserProfile() || { name: '', email: '', photo: '' };
+      const nameEl = document.getElementById('profileDisplayName');
+      const emailEl = document.getElementById('profileDisplayEmail');
+      const nameInp = document.getElementById('profileNameInput');
+      const emailInp = document.getElementById('profileEmailInput');
+      const prevImg = document.getElementById('profileAvatarPreview');
+      const fbDiv = document.getElementById('profileAvatarFallback');
+      const remBtn = document.getElementById('removeProfilePhotoBtn');
+
+      if (nameEl) nameEl.textContent = prof.name ? prof.name : 'BharatPulse Reader';
+      if (emailEl) emailEl.textContent = prof.email ? prof.email : 'Add your email below';
+      if (nameInp) nameInp.value = prof.name || '';
+      if (emailInp) emailInp.value = prof.email || '';
+      if (prof.photo && prevImg && fbDiv) {
+        prevImg.src = prof.photo;
+        prevImg.classList.remove('hidden');
+        fbDiv.classList.add('hidden');
+        if (remBtn) remBtn.classList.remove('hidden');
+      } else if (prevImg && fbDiv) {
+        prevImg.src = '';
+        prevImg.classList.add('hidden');
+        fbDiv.classList.remove('hidden');
+        if (remBtn) remBtn.classList.add('hidden');
+      }
+    }
+
     function updateMobileLoginUI() {
       const btn = document.getElementById('mobileLoginBtn');
       const lbl = document.getElementById('mobileLoginLabel');
       const icon = document.getElementById('mobileLoginIcon');
+      const av = document.getElementById('mobileLoginAvatar');
       if (!btn || !lbl) return;
       if (state.userMobile) {
-        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white transition text-xs font-bold';
-        lbl.textContent = maskMobile(state.userMobile);
-        if (icon) icon.setAttribute('data-lucide', 'user-check');
+        const prof = getCurrentUserProfile() || {};
+        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white transition text-xs font-bold max-w-[160px]';
+        lbl.textContent = prof.name ? prof.name.split(' ')[0] : maskMobile(state.userMobile);
+        if (prof.photo && av) {
+          av.src = prof.photo;
+          av.classList.remove('hidden');
+          if (icon) icon.classList.add('hidden');
+        } else {
+          if (av) av.classList.add('hidden');
+          if (icon) { icon.classList.remove('hidden'); icon.setAttribute('data-lucide', 'user-check'); }
+        }
       } else {
         btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-700 hover:bg-blue-600 text-white transition text-xs font-bold';
         lbl.textContent = state.lang === 'hi' ? 'मोबाइल लॉगिन' : 'Mobile Login';
-        if (icon) icon.setAttribute('data-lucide', 'smartphone');
+        if (av) av.classList.add('hidden');
+        if (icon) { icon.classList.remove('hidden'); icon.setAttribute('data-lucide', 'smartphone'); }
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -3883,6 +4107,7 @@
         document.getElementById('loggedInPhoneFull').textContent = '+91 ' + state.userMobile;
         document.getElementById('profilePinnedState').textContent = state.myState;
         document.getElementById('profileSavedCount').textContent = String(state.savedIds.length);
+        renderProfileModalFields();
         document.getElementById('loginStepPhone').classList.add('hidden');
         document.getElementById('loginStepOtp').classList.add('hidden');
         document.getElementById('loginStepProfile').classList.remove('hidden');
@@ -3954,9 +4179,76 @@
         state.userMobile = state.pendingPhone;
         safeStorageSet('bp_user_mobile', state.userMobile);
         updateMobileLoginUI();
-        closeLoginModal();
-        showToast('Logged in as ' + maskMobile(state.userMobile));
+        const existing = getCurrentUserProfile();
+        if (!existing || !existing.name) {
+          openLoginModal();
+          showToast('Verified! Add your name, email & profile photo.');
+        } else {
+          closeLoginModal();
+          showToast('Welcome back, ' + existing.name + '!');
+        }
       });
+
+      const photoInp = document.getElementById('profilePhotoInput');
+      if (photoInp) {
+        photoInp.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file || !state.userMobile) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const size = 180;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              const cur = getCurrentUserProfile() || {};
+              cur.photo = dataUrl;
+              saveCurrentUserProfile(cur);
+              renderProfileModalFields();
+              updateMobileLoginUI();
+              showToast('Profile photo updated!');
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const remPhotoBtn = document.getElementById('removeProfilePhotoBtn');
+      if (remPhotoBtn) {
+        remPhotoBtn.addEventListener('click', () => {
+          const cur = getCurrentUserProfile() || {};
+          cur.photo = '';
+          saveCurrentUserProfile(cur);
+          renderProfileModalFields();
+          updateMobileLoginUI();
+          showToast('Profile photo removed');
+        });
+      }
+
+      const saveProfBtn = document.getElementById('saveProfileBtn');
+      if (saveProfBtn) {
+        saveProfBtn.addEventListener('click', () => {
+          if (!state.userMobile) return;
+          const cur = getCurrentUserProfile() || {};
+          const nameVal = (document.getElementById('profileNameInput')?.value || '').trim();
+          const emailVal = (document.getElementById('profileEmailInput')?.value || '').trim();
+          cur.name = nameVal;
+          cur.email = emailVal;
+          saveCurrentUserProfile(cur);
+          renderProfileModalFields();
+          updateMobileLoginUI();
+          closeLoginModal();
+          showToast('Profile saved for +91 ' + state.userMobile);
+        });
+      }
 
       document.getElementById('logoutBtn').addEventListener('click', () => {
         state.userMobile = null;
@@ -4389,14 +4681,33 @@
       chennai: { name: 'Chennai (TN)', lat: 13.0827, lon: 80.2707 },
       kolkata: { name: 'Kolkata (WB)', lat: 22.5726, lon: 88.3639 },
       hyderabad: { name: 'Hyderabad (TG)', lat: 17.3850, lon: 78.4867 },
+      amaravati: { name: 'Amaravati (AP)', lat: 16.5062, lon: 80.6480 },
       jaipur: { name: 'Jaipur (RJ)', lat: 26.9124, lon: 75.7873 },
       patna: { name: 'Patna (BR)', lat: 25.5941, lon: 85.1376 },
       bhopal: { name: 'Bhopal (MP)', lat: 23.2599, lon: 77.4126 },
       ahmedabad: { name: 'Ahmedabad (GJ)', lat: 23.0225, lon: 72.5714 },
       chandigarh: { name: 'Chandigarh', lat: 30.7333, lon: 76.7794 },
-      guwahati: { name: 'Guwahati (AS)', lat: 26.1445, lon: 91.7362 },
+      dehradun: { name: 'Dehradun (UK)', lat: 30.3165, lon: 78.0322 },
+      shimla: { name: 'Shimla (HP)', lat: 31.1048, lon: 77.1734 },
+      srinagar: { name: 'Srinagar (JK)', lat: 34.0837, lon: 74.7973 },
+      leh: { name: 'Leh (Ladakh)', lat: 34.1526, lon: 77.5771 },
+      ranchi: { name: 'Ranchi (JH)', lat: 23.3441, lon: 85.3096 },
+      raipur: { name: 'Raipur (CG)', lat: 21.2514, lon: 81.6296 },
+      bhubaneswar: { name: 'Bhubaneswar (OD)', lat: 20.2961, lon: 85.8245 },
+      panaji: { name: 'Panaji (GA)', lat: 15.4909, lon: 73.8278 },
       thiruvananthapuram: { name: 'Thiruvananthapuram (KL)', lat: 8.5241, lon: 76.9366 },
-      srinagar: { name: 'Srinagar (JK)', lat: 34.0837, lon: 74.7973 }
+      puducherry: { name: 'Puducherry (PY)', lat: 11.9416, lon: 79.8083 },
+      guwahati: { name: 'Guwahati (AS)', lat: 26.1445, lon: 91.7362 },
+      itanagar: { name: 'Itanagar (AR)', lat: 27.0844, lon: 93.6053 },
+      shillong: { name: 'Shillong (ML)', lat: 25.5788, lon: 91.8933 },
+      imphal: { name: 'Imphal (MN)', lat: 24.8170, lon: 93.9368 },
+      aizawl: { name: 'Aizawl (MZ)', lat: 23.7271, lon: 92.7176 },
+      kohima: { name: 'Kohima (NL)', lat: 25.6751, lon: 94.1086 },
+      agartala: { name: 'Agartala (TR)', lat: 23.8315, lon: 91.2868 },
+      gangtok: { name: 'Gangtok (SK)', lat: 27.3389, lon: 88.6065 },
+      portblair: { name: 'Sri Vijaya Puram (AN)', lat: 11.6234, lon: 92.7265 },
+      kavaratti: { name: 'Kavaratti (LD)', lat: 10.5593, lon: 72.6358 },
+      daman: { name: 'Daman (DNHDD)', lat: 20.3974, lon: 72.8328 }
     };
     function decodeWmoWeather(code) {
       if (code === 0) return { label: 'Clear Sky', icon: '☀️' };
@@ -5210,8 +5521,199 @@
     }
 
     // Automatic initial live feed check (silently falls back to verified edition)
+    // Automatic Real-Time Location (works whether logged in or not: instant IP city + automatic GPS upgrade)
+    let userPickedWeatherCity = false;
+    const wSel = document.getElementById('weatherCitySelect');
+    if (wSel) wSel.addEventListener('change', () => { userPickedWeatherCity = true; });
+
+    // All-India Real-Time Weather Search (every city, district, town & village in India via Open-Meteo Geocoding)
+    (function initAllIndiaWeatherSearch() {
+      const inp = document.getElementById('weatherSearchInput');
+      const btn = document.getElementById('weatherSearchBtn');
+      const resBox = document.getElementById('weatherSearchResults');
+      if (!inp || !btn || !resBox) return;
+      let debounceId = null;
+
+      function selectSearchedPlace(place) {
+        const label = place.admin1 ? `${place.name}, ${place.admin1}` : place.name;
+        const key = 'in_custom_' + String(place.id || Date.now());
+        WEATHER_CITIES[key] = { name: label, lat: Number(place.latitude), lon: Number(place.longitude) };
+        if (wSel) {
+          let opt = wSel.querySelector(`option[value="${key}"]`);
+          if (!opt) {
+            opt = document.createElement('option');
+            opt.value = key;
+            wSel.insertBefore(opt, wSel.firstChild);
+          }
+          opt.textContent = `📍 ${label}`;
+          userPickedWeatherCity = true;
+          wSel.value = key;
+        }
+        resBox.classList.add('hidden');
+        inp.value = '';
+        syncLiveWeather(true);
+      }
+
+      async function runSearch(autoPickFirst) {
+        const q = inp.value.trim();
+        if (q.length < 2) {
+          resBox.classList.add('hidden');
+          return;
+        }
+        try {
+          const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json&countryCode=IN`;
+          const r = await fetch(url);
+          if (!r.ok) return;
+          const data = await r.json();
+          const list = Array.isArray(data.results) ? data.results : [];
+          if (list.length === 0) {
+            resBox.innerHTML = '<div class="px-3 py-2 text-[11px] text-slate-500">No Indian location found. Try a nearby town or district.</div>';
+            resBox.classList.remove('hidden');
+            return;
+          }
+          if (autoPickFirst) {
+            selectSearchedPlace(list[0]);
+            return;
+          }
+          resBox.innerHTML = '';
+          list.forEach(place => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'w-full text-left px-3 py-2 text-[11px] hover:bg-sky-50 dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition';
+            const sub = [place.admin2, place.admin1].filter(Boolean).join(', ');
+            b.innerHTML = `<span class="font-bold text-slate-900 dark:text-white truncate">${place.name}</span><span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${sub || 'India'}</span>`;
+            b.addEventListener('click', () => selectSearchedPlace(place));
+            resBox.appendChild(b);
+          });
+          resBox.classList.remove('hidden');
+        } catch (e) {}
+      }
+
+      inp.addEventListener('input', () => {
+        clearTimeout(debounceId);
+        debounceId = setTimeout(() => runSearch(false), 300);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); runSearch(true); }
+      });
+      btn.addEventListener('click', () => runSearch(true));
+      document.addEventListener('click', (e) => {
+        if (!resBox.contains(e.target) && e.target !== inp && e.target !== btn) {
+          resBox.classList.add('hidden');
+        }
+      });
+    })();
+
+    function applyDetectedLocation(label, lat, lon, stateName, modeTag) {
+      const locEl = document.getElementById('liveLocLabel');
+      if (locEl) locEl.textContent = label + (modeTag ? ` (${modeTag})` : '');
+      if (lat != null && lon != null && typeof WEATHER_CITIES === 'object') {
+        WEATHER_CITIES.live_auto = { name: label, lat: Number(lat), lon: Number(lon) };
+        const sel = document.getElementById('weatherCitySelect');
+        if (sel) {
+          let opt = sel.querySelector('option[value="live_auto"]');
+          if (!opt) {
+            opt = document.createElement('option');
+            opt.value = 'live_auto';
+            sel.insertBefore(opt, sel.firstChild);
+          }
+          opt.textContent = `📍 ${label} (Live)`;
+          if (!userPickedWeatherCity) {
+            sel.value = 'live_auto';
+            syncLiveWeather(false);
+          }
+        }
+      }
+      if (stateName && typeof ALL_STATES_UTS !== 'undefined') {
+        const matched = ALL_STATES_UTS.find(s => s.name.toLowerCase() === String(stateName).toLowerCase());
+        if (matched && !localStorage.getItem('bp_selected_state')) {
+          state.selectedState = matched.name;
+          const stEl = document.getElementById('myStateQuickLabel');
+          if (stEl) stEl.textContent = `My State: ${matched.name}`;
+        }
+      }
+    }
+
+    async function detectRealTimeLocation(manualClick) {
+      const locEl = document.getElementById('liveLocLabel');
+      if (manualClick && locEl) locEl.textContent = 'Updating GPS...';
+
+      // Step 1: Instant automatic network location (works immediately even before GPS Allow)
+      if (!manualClick) {
+        try {
+          const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+          if (ipRes.ok) {
+            const g = await ipRes.json();
+            const city = g.city || g.region || 'India';
+            const label = g.region && g.city && g.city !== g.region ? `${g.city}, ${g.region}` : city;
+            applyDetectedLocation(label, g.latitude, g.longitude, g.region, 'Live');
+          }
+        } catch (e) {}
+      }
+
+      // Step 2: Automatic exact browser GPS (prompts Allow once on HTTPS; works logged in or not)
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const { latitude, longitude } = pos.coords;
+            let label = `${latitude.toFixed(2)}°N, ${longitude.toFixed(2)}°E`;
+            let stName = '';
+            try {
+              const rev = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
+              if (rev.ok) {
+                const r = await rev.json();
+                const place = r.locality || r.city || r.principalSubdivision || 'Your Location';
+                stName = r.principalSubdivision || '';
+                label = (r.city && r.locality && r.locality !== r.city) ? `${r.locality}, ${r.city}` : (stName && place !== stName ? `${place}, ${stName}` : place);
+              }
+            } catch (e) {}
+            applyDetectedLocation(label, latitude, longitude, stName, 'GPS');
+            if (manualClick) showToast(`Live GPS location updated: ${label}`);
+          },
+          () => {
+            if (manualClick) showToast('Location permission blocked — using automatic network city.');
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      }
+    }
+
+    const liveLocBtn = document.getElementById('liveLocBtn');
+    if (liveLocBtn) liveLocBtn.addEventListener('click', () => {
+      userPickedWeatherCity = false;
+      detectRealTimeLocation(true);
+    });
+
     syncLiveHeadlines();
     syncAutoDataFeed();
+    detectRealTimeLocation(false);
+
+    // Real-Time Active Viewers Counter (accurate local multi-tab presence; ready to wire to global Firebase/Pelicount)
+    (function initRealTimePresence() {
+      const countEl = document.getElementById('liveUsersCount');
+      if (!countEl) return;
+      const tabId = 'bp_' + Math.random().toString(36).slice(2, 10);
+      const KEY = 'bp_active_tabs_v1';
+      function beat() {
+        const now = Date.now();
+        let map = {};
+        try { map = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+        map[tabId] = now;
+        Object.keys(map).forEach(k => { if (now - map[k] > 15000) delete map[k]; });
+        try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (e) {}
+        countEl.textContent = String(Math.max(1, Object.keys(map).length));
+      }
+      beat();
+      setInterval(beat, 5000);
+      window.addEventListener('storage', (e) => { if (e.key === KEY) beat(); });
+      window.addEventListener('beforeunload', () => {
+        try {
+          const map = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+          delete map[tabId];
+          localStorage.setItem(KEY, JSON.stringify(map));
+        } catch (e) {}
+      });
+    })();
     setInterval(syncAutoDataFeed, 300000);
   </script>
 </body>
