@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T21:08:12.285345+05:30",
-  "updatedLabel": "19 Dec",
+  "updatedAt": "2026-12-20T12:48:44.647224+05:30",
+  "updatedLabel": "20 Dec",
   "markets": {
     "sensex": {
       "price": "83,654.40",
@@ -20,11 +20,11 @@
     },
     "gold": {
       "price": "3,677.90",
-      "changePct": "-1.52%"
+      "changePct": "+0.00%"
     },
     "brent": {
       "price": "87.80",
-      "changePct": "-2.07%"
+      "changePct": "-2.47%"
     }
   }
 }
