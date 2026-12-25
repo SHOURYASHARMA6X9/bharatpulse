@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T22:59:02.774775+05:30",
-  "updatedLabel": "24 Dec",
+  "updatedAt": "2026-12-25T13:47:23.499646+05:30",
+  "updatedLabel": "25 Dec",
   "markets": {
     "sensex": {
       "price": "82,141.19",
@@ -15,16 +15,16 @@
       "changePct": "-0.02%"
     },
     "usdInr": {
-      "price": "92.83",
-      "changePct": "+0.08%"
+      "price": "92.93",
+      "changePct": "+0.09%"
     },
     "gold": {
-      "price": "3,649.10",
-      "changePct": "+0.84%"
+      "price": "3,646.70",
+      "changePct": "+0.78%"
     },
     "brent": {
-      "price": "88.24",
-      "changePct": "-2.66%"
+      "price": "88.22",
+      "changePct": "-2.68%"
     }
   }
 }
