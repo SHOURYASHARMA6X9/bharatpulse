@@ -1,22 +1,22 @@
 {
-  "updatedAt": "2027-01-01T14:29:12.217313+05:30",
-  "updatedLabel": "01 Jan",
+  "updatedAt": "2027-01-02T00:08:42.071942+05:30",
+  "updatedLabel": "02 Jan",
   "markets": {
     "sensex": {
-      "price": "82,077.60",
-      "changePct": "-0.21%"
+      "price": "82,228.83",
+      "changePct": "-0.02%"
     },
     "nifty": {
-      "price": "25,270.25",
-      "changePct": "-0.16%"
+      "price": "25,275.50",
+      "changePct": "-0.14%"
     },
     "bankNifty": {
-      "price": "62,770.65",
-      "changePct": "-0.30%"
+      "price": "62,838.00",
+      "changePct": "-0.19%"
     },
     "usdInr": {
-      "price": "93.64",
-      "changePct": "-0.05%"
+      "price": "93.56",
+      "changePct": "-0.13%"
     },
     "gold": {
       "price": "3,588.90",
