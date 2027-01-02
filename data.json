@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:08:42.071942+05:30",
+  "updatedAt": "2027-01-02T14:08:18.379243+05:30",
   "updatedLabel": "02 Jan",
   "markets": {
     "sensex": {
@@ -15,8 +15,8 @@
       "changePct": "-0.19%"
     },
     "usdInr": {
-      "price": "93.56",
-      "changePct": "-0.13%"
+      "price": "93.55",
+      "changePct": "-0.14%"
     },
     "gold": {
       "price": "3,588.90",
